@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="no" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storhaug Bilplei AS — Skånsom Bilpleie & Detailing i Stavanger</title>
+  <meta name="description" content="Storhaug Bilplei AS i Pedersgata 87, Stavanger. Innvendig og utvendig håndvask, komplett bilpleie fra 999 kr på under 2 timer, og fjerning av hundehår. 4.9 ★ på Google." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0C0F13',
+            carbon: '#12171E',
+            slatecard: '#181E27',
+            frost: '#F3F5F8',
+            coolslate: '#9AA5B4',
+            champagne: '#D4B06A',
+            amberwarm: '#E5C98B',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            gold: '0 0 32px -8px rgba(212, 176, 106, 0.24)',
+            card: '0 20px 44px -18px rgba(4, 6, 9, 0.72)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #0C0F13;
+      color: #F3F5F8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Refined Nordic Fjord-Charcoal surface & hairline grid */
+    .bg-fjord-mesh {
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(212, 176, 106, 0.08), transparent 38%),
+        radial-gradient(circle at 86% 22%, rgba(125, 160, 194, 0.055), transparent 40%),
+        linear-gradient(to right, rgba(243, 245, 248, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 245, 248, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    }
+    .glass-panel {
+      background: rgba(18, 23, 30, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(243, 245, 248, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(165deg, rgba(24, 30, 39, 0.92) 0%, rgba(18, 23, 30, 0.96) 100%);
+      border: 1px solid rgba(243, 245, 248, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 176, 106, 0.34);
+      box-shadow: 0 22px 44px -18px rgba(4, 6, 9, 0.8), 0 0 24px -10px rgba(212, 176, 106, 0.14);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #EAD3A1 0%, #D4B06A 55%, #C39A4F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #E2C484 0%, #D4B06A 55%, #C19A50 100%);
+      color: #0C0F13;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 28px -8px rgba(212, 176, 106, 0.38);
+      transform: translateY(-1px);
+    }
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+    /* View transitions */
+    .view-section {
+      animation: viewFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom date input dark styling */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.25) saturate(1.8) hue-rotate(8deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-frost bg-fjord-mesh min-h-screen flex flex-col selection:bg-champagne selection:text-obsidian">
+
+  <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5 gap-3">
+
+        <!-- Brand Logo -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne/25 via-champagne/10 to-transparent border border-champagne/40 flex items-center justify-center shadow-gold group-hover:border-champagne transition-colors">
+            <!-- Custom Geometric Automotive Emblem SVG -->
+            <svg class="w-6 h-6 text-champagne" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 19.5L8.2 12.2C8.8 10.8 10.2 10 11.7 10H20.3C21.8 10 23.2 10.8 23.8 12.2L27 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M3.5 19.5H28.5V23.2C28.5 24.2 27.7 25 26.7 25H24.5V23H7.5V25H5.3C4.3 25 3.5 24.2 3.5 23.2V19.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="9.2" cy="19.5" r="1.4" fill="#F59E0B"/>
+              <circle cx="22.8" cy="19.5" r="1.4" fill="#F59E0B"/>
+              <path d="M16 4.5L17.1 7.1L19.7 8.2L17.1 9.3L16 11.9L14.9 9.3L12.3 8.2L14.9 7.1L16 4.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold tracking-tight text-base sm:text-lg text-frost leading-none">
+              STORHAUG <span class="text-champagne">BILPLEI</span>
+            </div>
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-coolslate mt-1">
+              AS · STAVANGER
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1.5 bg-carbon/90 p-1.5 rounded-2xl border border-white/[0.07]" aria-label="Hovedmeny">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all" data-i18n="nav_home">
+            Hjem
+          </button>
+          <button type="button" data-nav="services" onclick="navigateTo('services')" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all" data-i18n="nav_services">
+            Tjenester &amp; Priser
+          </button>
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all" data-i18n="nav_about">
+            Om Oss &amp; Omtaler
+          </button>
+          <button type="button" data-nav="booking" onclick="navigateTo('booking')" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all" data-i18n="nav_booking">
+            Bestill Time
+          </button>
+        </nav>
+
+        <!-- Right Controls: Language Pill + Quick Call + Mobile Menu Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- [ NO | EN ] Language Switcher -->
+          <div class="inline-flex items-center bg-carbon border border-white/[0.1] rounded-xl p-1" role="group" aria-label="Language switch">
+            <button type="button" id="lang-no" onclick="setLanguage('no')" class="px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all bg-champagne text-obsidian">
+              NO
+            </button>
+            <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all text-coolslate hover:text-frost">
+              EN
+            </button>
+          </div>
+
+          <!-- Direct Call CTA -->
+          <a href="tel:+4796855604" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slatecard hover:bg-white/[0.08] border border-white/[0.09] text-frost font-mono text-xs font-medium transition-colors">
+            <svg class="w-3.5 h-3.5 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>+47 968 55 604</span>
+          </a>
+
+          <!-- Mobile Drawer Button -->
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-carbon border border-white/[0.09] text-frost hover:border-champagne/40 focus:outline-none" aria-label="Åpne meny">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="hidden lg:hidden pb-4 pt-2 border-t border-white/[0.07] space-y-1.5">
+        <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between" data-i18n="nav_home">
+          Hjem
+        </button>
+        <button type="button" data-nav="services" onclick="navigateTo('services'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between" data-i18n="nav_services">
+          Tjenester &amp; Priser
+        </button>
+        <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between" data-i18n="nav_about">
+          Om Oss &amp; Omtaler
+        </button>
+        <button type="button" data-nav="booking" onclick="navigateTo('booking'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between" data-i18n="nav_booking">
+          Bestill Time
+        </button>
+        <div class="pt-2 flex items-center gap-2">
+          <a href="tel:+4796855604" class="w-full py-3 px-4 rounded-xl bg-slatecard border border-white/[0.08] text-center font-mono text-xs text-champagne font-semibold">
+            Ring: +47 968 55 604
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-main" class="flex-1">
+
+    <!-- ============================================================
+         VIEW 1: HJEM (HOME)
+    ============================================================ -->
+    <section id="view-home" class="view-section">
+      <!-- Hero Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Live Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-carbon/90 border border-champagne/30 text-xs font-mono text-frost">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span id="live-status-text" data-i18n="hero_badge">Åpent Man–Lør · Pedersgata 87, Stavanger</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight text-frost" data-i18n="hero_title">
+              Skånsom bilpleie i hjertet av Storhaug — <span class="gold-gradient-text">som ny på under 2 timer</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-coolslate max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+              Profesjonell innvendig og utvendig håndvask i Stavanger. Vi kombinerer grundig detaljfokus på lakk, felger og interiør med ærlige priser og rask levering samme dag.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button type="button" onclick="navigateTo('booking')" class="gold-btn px-7 py-4 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-gold">
+                <span data-i18n="hero_cta_book">Bestill time nå</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button type="button" onclick="navigateTo('services')" class="px-7 py-4 rounded-2xl bg-carbon hover:bg-slatecard border border-white/[0.1] hover:border-champagne/40 text-frost font-display font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all">
+                <span data-i18n="hero_cta_services">Se pakker og priser</span>
+              </button>
+            </div>
+
+            <!-- Quick Micro-Proof -->
+            <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-coolslate">
+              <span class="flex items-center gap-1.5">
+                <span class="text-champagne">✓</span>
+                <span data-i18n="hero_micro_walkin">Drop-in &amp; timebestilling · Stengt søndag</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="text-champagne">✓</span>
+                <span>Pedersgata 87, Stavanger</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Zone-by-Zone Inspection & Detail Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+              <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-champagne/10 blur-3xl pointer-events-none"></div>
+
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-champagne" data-i18n="showcase_kicker">Sone for sone · Detaljoversikt</span>
+                  <h2 class="font-display font-bold text-lg text-frost mt-0.5" data-i18n="showcase_title">Slik pleier vi bilen din</h2>
+                </div>
+                <span id="zone-turnaround-pill" class="px-3 py-1 rounded-full bg-champagne/15 border border-champagne/30 font-mono text-xs font-semibold text-champagne whitespace-nowrap" data-i18n="zone_wheels_time">
+                  Inkl. i håndvask
+                </span>
+              </div>
+
+              <!-- Custom SVG Car Detailing Blueprint & Zone Indicators -->
+              <div class="my-5 relative rounded-2xl bg-obsidian/90 border border-white/[0.07] p-4">
+                <svg viewBox="0 0 420 175" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive car detailing zone inspection diagram">
+                  <!-- Floor reflection line -->
+                  <line x1="24" y1="145" x2="396" y2="145" stroke="url(#floorGold)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <!-- Sleek Fastback Silhouette -->
+                  <path d="M44 118C44 107 52 99 66 95L114 83L158 52C171 44 188 40 207 40H268C291 40 312 49 329 66L354 88C374 93 386 104 386 119V127C386 132 382 136 377 136H347C347 118 333 104 315 104C297 104 283 118 283 136H147C147 118 133 104 115 104C97 104 83 118 83 136H53C48 136 44 132 44 127V118Z" fill="url(#bodyGrad)" stroke="#D4B06A" stroke-width="1.8"/>
+                  <!-- Cabin Windows -->
+                  <path d="M132 82L166 57C175 51 187 48 199 48H262C280 48 296 55 309 68L323 82H132Z" fill="#0C0F13" stroke="rgba(243,245,248,0.28)" stroke-width="1.3"/>
+                  <line x1="224" y1="48" x2="224" y2="82" stroke="rgba(243,245,248,0.22)" stroke-width="1.3"/>
+                  <!-- Wheels & Rims -->
+                  <circle cx="115" cy="134" r="24" fill="#0C0F13" stroke="#F3F5F8" stroke-width="2"/>
+                  <circle cx="115" cy="134" r="13" stroke="#D4B06A" stroke-width="1.6"/>
+                  <circle cx="315" cy="134" r="24" fill="#0C0F13" stroke="#F3F5F8" stroke-width="2"/>
+                  <circle cx="315" cy="134" r="13" stroke="#D4B06A" stroke-width="1.6"/>
+                  <!-- Headlight & Taillight accents -->
+                  <path d="M364 102L383 106" stroke="#E5C98B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M47 104L63 101" stroke="#D97757" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Shine Sparkles -->
+                  <path d="M188 24L190.5 30.5L197 33L190.5 35.5L188 42L185.5 35.5L179 33L185.5 30.5L188 24Z" fill="#E5C98B"/>
+                  <path d="M342 42L343.8 46.2L348 48L343.8 49.8L342 54L340.2 49.8L336 48L340.2 46.2L342 42Z" fill="#D4B06A"/>
+                  <defs>
+                    <linearGradient id="bodyGrad" x1="44" y1="40" x2="386" y2="136" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#1D2430"/>
+                      <stop offset="1" stop-color="#12171E"/>
+                    </linearGradient>
+                    <linearGradient id="floorGold" x1="24" y1="145" x2="396" y2="145" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="transparent"/>
+                      <stop offset="0.5" stop-color="#D4B06A"/>
+                      <stop offset="1" stop-color="transparent"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- 3 Interactive Zone Tabs: Exterior & Wheels, Interior Cabin & Upholstery, Pet Hair & Odor Care -->
+                <div class="grid grid-cols-3 gap-2 mt-3" role="tablist" aria-label="Velg bilpleiesone">
+                  <button type="button" onclick="selectShowcaseZone('wheels')" id="zone-btn-wheels" role="tab" aria-selected="true" class="zone-btn px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold border border-champagne/60 bg-champagne/15 text-frost transition-all leading-tight" data-i18n="zone_wheels">
+                    Lakk, Felg &amp; Utvendig
+                  </button>
+                  <button type="button" onclick="selectShowcaseZone('interior')" id="zone-btn-interior" role="tab" aria-selected="false" class="zone-btn px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-medium border border-white/[0.08] bg-carbon text-coolslate hover:text-frost transition-all leading-tight" data-i18n="zone_interior">
+                    Kupe &amp; Tekstil
+                  </button>
+                  <button type="button" onclick="selectShowcaseZone('pethair')" id="zone-btn-pethair" role="tab" aria-selected="false" class="zone-btn px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-medium border border-white/[0.08] bg-carbon text-coolslate hover:text-frost transition-all leading-tight" data-i18n="zone_pethair">
+                    Hundehår &amp; Lukt
+                  </button>
+                </div>
+
+                <!-- Zone Summary + Actionable Checklist -->
+                <div class="mt-3 rounded-xl bg-carbon/90 p-3.5 border border-white/[0.06] space-y-2.5">
+                  <p id="zone-detail-text" class="text-xs text-coolslate leading-relaxed" data-i18n="zone_wheels_desc">
+                    Skånsom forvask, pH-nøytral håndvask, grundig felgrens for veisalt og bremsestøv samt tørk av dørkarmer uten børsteriper.
+                  </p>
+                  <ul id="zone-checklist" class="space-y-1.5 pt-2 border-t border-white/[0.06] text-[11px] sm:text-xs text-frost/90">
+                    <!-- Populated via JS -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Bottom Card CTA -->
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <div class="text-xs text-coolslate" data-i18n="showcase_price_label">Komplett vask · Under 2 timer</div>
+                  <div class="font-mono font-bold text-lg text-champagne" data-i18n="showcase_price_val">Fra 999 kr</div>
+                </div>
+                <button type="button" onclick="quickBookPackage('complete')" class="px-4 py-2.5 rounded-xl bg-white/[0.07] hover:bg-champagne hover:text-obsidian border border-white/[0.1] text-frost font-display font-semibold text-xs transition-all" data-i18n="showcase_btn">
+                  Velg denne pakken →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Trust Metrics Strip -->
+      <div class="border-y border-white/[0.08] bg-carbon/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 font-mono font-bold text-champagne">
+                ★
+              </div>
+              <div>
+                <div class="font-mono font-bold text-xl sm:text-2xl text-frost">4.9 ★</div>
+                <div class="text-xs sm:text-sm text-coolslate" data-i18n="metric_1_sub">105 bekreftede Google-omtaler</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 font-mono font-bold text-champagne">
+                ⏱
+              </div>
+              <div>
+                <div class="font-mono font-bold text-xl sm:text-2xl text-frost" data-i18n="metric_2_val">&lt; 2 timer</div>
+                <div class="text-xs sm:text-sm text-coolslate" data-i18n="metric_2_sub">Rask levering samme dag</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 font-mono font-bold text-champagne">
+                kr
+              </div>
+              <div>
+                <div class="font-mono font-bold text-xl sm:text-2xl text-frost" data-i18n="metric_3_val">Fra 999 kr</div>
+                <div class="text-xs sm:text-sm text-coolslate" data-i18n="metric_3_sub">Komplett inn- og utvendig</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 font-mono font-bold text-champagne">
+                ✓
+              </div>
+              <div>
+                <div class="font-mono font-bold text-xl sm:text-2xl text-frost" data-i18n="metric_4_val">100% Håndvask</div>
+                <div class="text-xs sm:text-sm text-coolslate" data-i18n="metric_4_sub">Skånsom mot lakk &amp; felger</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Packages Preview (3 Cards) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="home_pkg_kicker">Våre mest valgte behandlinger</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-frost mt-1" data-i18n="home_pkg_title">Skreddersydde vaskepakker</h2>
+          </div>
+          <button type="button" onclick="navigateTo('services')" class="self-start md:self-auto text-sm font-semibold text-champagne hover:underline flex items-center gap-1.5" data-i18n="home_pkg_all">
+            Se alle 4 pakker &amp; tillegg →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Utvendig -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/[0.06] font-mono text-xs text-coolslate">~45–60 min</span>
+                <span class="font-mono font-bold text-xl text-frost" data-i18n="price_ext">Fra 549 kr</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-frost mb-2" data-i18n="pkg_ext_title">Utvendig Håndvask</h3>
+              <p class="text-sm text-coolslate leading-relaxed mb-5" data-i18n="pkg_ext_short">
+                Skånsom forvask, pH-nøytral skumvask, grundig felg- og dekkrens, dørkarmer og mikrofibertørk uten riper.
+              </p>
+              <ul class="space-y-2.5 text-sm text-frost/90 mb-7">
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_ext_b1">Skånsom håndvask &amp; avfetting</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_ext_b2">Grundig felg- &amp; bremsestøvrens</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_ext_b3">Tørk av dørkarmer &amp; utvendig glass</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickBookPackage('exterior')" class="w-full py-3.5 px-5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] font-display font-semibold text-sm text-frost transition-all" data-i18n="btn_choose_pkg">
+              Velg pakke →
+            </button>
+          </div>
+
+          <!-- Card 2: Komplett (Highlighted Bestseller) -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border-champagne/50 relative shadow-gold">
+            <div class="absolute -top-3.5 left-7 px-3.5 py-1 rounded-full bg-champagne text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider" data-i18n="badge_bestseller">
+              Bestselger · Mest for pengene
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4 pt-1">
+                <span class="px-3 py-1 rounded-full bg-champagne/15 border border-champagne/30 font-mono text-xs text-champagne" data-i18n="time_under_2h">Under 2 timer</span>
+                <span class="font-mono font-bold text-2xl text-champagne" data-i18n="price_comp">Fra 999 kr</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-frost mb-2" data-i18n="pkg_comp_title">Komplett Inn- &amp; Utvendig</h3>
+              <p class="text-sm text-coolslate leading-relaxed mb-5" data-i18n="pkg_comp_short">
+                Vår mest populære totalpakke. Kombinerer full utvendig håndvask med komplett støvsuging, interiørrens og krystallklare ruter.
+              </p>
+              <ul class="space-y-2.5 text-sm text-frost/95 mb-7">
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_comp_b1">Full utvendig håndvask + felgrens</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_comp_b2">Støvsuging av kupe, matter &amp; bagasjerom</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_comp_b3">Rens av dashbord, konsoll &amp; alle ruter</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickBookPackage('complete')" class="gold-btn w-full py-3.5 px-5 rounded-xl font-display font-bold text-sm" data-i18n="btn_choose_pkg">
+              Velg pakke →
+            </button>
+          </div>
+
+          <!-- Card 3: Dyp Rens & Hundehår -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/[0.06] font-mono text-xs text-coolslate">2.5–3 t</span>
+                <span class="font-mono font-bold text-xl text-frost" data-i18n="price_deep">Fra 1 490 kr</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-frost mb-2" data-i18n="pkg_deep_title">Dyp Rens &amp; Hundehårfjerning</h3>
+              <p class="text-sm text-coolslate leading-relaxed mb-5" data-i18n="pkg_deep_short">
+                Ideell etter langtur eller for hundeeiere. Ekstra grundig tekstil- og setebehandling som fjerner gjenstridig hundehår og flekker.
+              </p>
+              <ul class="space-y-2.5 text-sm text-frost/90 mb-7">
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_deep_b1">Spesialfjerning av hundehår fra tekstil</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_deep_b2">Dyp rens av seter, gulvtepper &amp; sprekker</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-champagne">✓</span><span data-i18n="pkg_deep_b3">Inkluderer full utvendig håndvask</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickBookPackage('deep')" class="w-full py-3.5 px-5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] font-display font-semibold text-sm text-frost transition-all" data-i18n="btn_choose_pkg">
+              Velg pakke →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quality Guarantee & Social Proof Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="glass-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="guar_kicker">Vårt kvalitetsløfte i Stavanger</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-frost" data-i18n="guar_title">
+              Ingen snarveier på felger, sprekker eller finish
+            </h2>
+            <p class="text-sm sm:text-base text-coolslate leading-relaxed" data-i18n="guar_desc">
+              Hos Storhaug Bilplei AS går vi gjennom hver bil sammen før utlevering. Vi legger ekstra arbeid i felger, setesømmer, dørkarmer og innvendige ruter — slik at du kjører ut fra Pedersgata 87 med nybilfølelse hver gang.
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="navigateTo('about')" class="text-sm font-semibold text-champagne hover:underline" data-i18n="guar_link">
+                Les alle 105 kundeomtaler &amp; se beliggenhet →
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Verified Review Quote -->
+          <div class="lg:col-span-6 bg-obsidian/80 border border-white/[0.08] rounded-2xl p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="text-champagne tracking-wider text-sm">★★★★★</div>
+              <span class="font-mono text-xs text-coolslate" data-i18n="quote_tag">Verifisert Google-omtale</span>
+            </div>
+            <blockquote class="text-sm sm:text-base text-frost/95 italic leading-relaxed" data-i18n="quote_featured">
+              «Fikk bilen vasket innvendig og utvendig — utrolig god verdi sammenlignet med andre i Stavanger. Bilen så bokstavelig talt ut som ny. 999 kr og tok under to timer. Veldig hyggelige lokale folk som jobber der.»
+            </blockquote>
+            <div class="flex items-center justify-between pt-2 border-t border-white/[0.07]">
+              <div>
+                <div class="font-display font-bold text-sm text-frost">Hamish Payne</div>
+                <div class="text-xs text-coolslate">Local Guide · Stavanger</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-champagne/10 text-champagne font-mono text-xs">Komplett Vask</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: TJENESTER & PRISER (SERVICES & PRICING)
+    ============================================================ -->
+    <section id="view-services" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
+
+        <!-- Header + Interactive Vehicle Size Estimator -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="srv_kicker">Tjenester &amp; Prisberegner</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-frost" data-i18n="srv_title">Ærlige priser tilpasset din bil</h1>
+            <p class="text-sm sm:text-base text-coolslate" data-i18n="srv_subtitle">
+              Velg kjøretøystørrelse nedenfor for å se oppdatert estimert pris på alle våre 4 vaskepakker og tilleggstjenester.
+            </p>
+          </div>
+
+          <!-- Vehicle Size Selector Pill Bar -->
+          <div class="glass-panel p-2 rounded-2xl flex flex-wrap sm:flex-nowrap gap-1.5" role="group" aria-label="Velg kjøretøystørrelse">
+            <button type="button" onclick="setVehicleSize('sedan')" id="size-btn-sedan" class="size-selector-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold transition-all bg-champagne text-obsidian">
+              <span data-i18n="size_sedan">Personbil / Sedan</span>
+            </button>
+            <button type="button" onclick="setVehicleSize('suv')" id="size-btn-suv" class="size-selector-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all text-coolslate hover:text-frost">
+              <span data-i18n="size_suv">SUV / Stasjonsvogn (+150 kr)</span>
+            </button>
+            <button type="button" onclick="setVehicleSize('van')" id="size-btn-van" class="size-selector-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all text-coolslate hover:text-frost">
+              <span data-i18n="size_van">Varebil / 7-seter (+300 kr)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Detailed Service Cards Grid -->
+        <div id="services-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically via JS so language & vehicle size update cleanly -->
+        </div>
+
+        <!-- Add-Ons / Tilleggstjenester -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="addon_kicker">Skreddersy behandlingen</span>
+              <h2 class="font-display font-bold text-2xl text-frost mt-0.5" data-i18n="addon_title">Populære tilleggstjenester</h2>
+            </div>
+            <p class="text-xs font-mono text-coolslate" data-i18n="addon_hint">Klikk for å legge til i din bestilling</p>
+          </div>
+
+          <div id="services-addons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Interactive 5-Point Handover Inspection Checklist -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="insp_kicker">Kvalitetssikring før utlevering</span>
+              <h2 class="font-display font-bold text-2xl text-frost mt-0.5" data-i18n="insp_title">Vår 5-punkts sluttkontroll</h2>
+            </div>
+            <span class="font-mono text-xs text-coolslate" data-i18n="insp_sub">Test sjekklisten vi bruker på hver bil:</span>
+          </div>
+
+          <div id="inspection-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-6">
+            <!-- Interactive checklist items populated via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: OM OSS & OMTALER (ABOUT & REVIEWS)
+    ============================================================ -->
+    <section id="view-about" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
+
+        <!-- Local Stavanger Story + Hours/Location Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="about_kicker">Lokal bilpleie i Stavanger</span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-frost" data-i18n="about_title">
+                Håndverk, ærlighet og rask service i Pedersgata 87
+              </h1>
+              <p class="text-sm sm:text-base text-coolslate leading-relaxed" data-i18n="about_p1">
+                Storhaug Bilplei AS holder til sentralt på Storhaug i Stavanger — kun få minutter fra Stavanger sentrum, Østre Bydel og Hinna. Vi startet med et enkelt mål: å tilby grundig håndvask og interiørpleie til fornuftige priser, uten unødvendig ventetid.
+              </p>
+              <p class="text-sm sm:text-base text-coolslate leading-relaxed" data-i18n="about_p2">
+                Enten bilen trenger en rask oppfriskning før helgen, saltfjerning etter vestlandsvinteren eller en full innvendig og utvendig gjennomgang etter langtur gjennom Europa, behandler vi hver eneste bil som om den var vår egen.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/[0.08]">
+              <div>
+                <div class="font-mono font-bold text-2xl text-champagne">4.9 ★</div>
+                <div class="text-xs text-coolslate mt-0.5" data-i18n="about_stat_1">Snitt på Google</div>
+              </div>
+              <div>
+                <div class="font-mono font-bold text-2xl text-frost">105</div>
+                <div class="text-xs text-coolslate mt-0.5" data-i18n="about_stat_2">Omtaler totalt</div>
+              </div>
+              <div>
+                <div class="font-mono font-bold text-2xl text-frost">6 dager</div>
+                <div class="text-xs text-coolslate mt-0.5" data-i18n="about_stat_3">Åpent Man–Lør</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location, Pedersgata 87 Drop-Off & Hours Card -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-xl text-frost" data-i18n="loc_title">Finn oss &amp; Åpningstider</h2>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/[0.06] text-coolslate">XP9X+V7</span>
+              </div>
+
+              <!-- Stylized Pedersgata 87 Schematic Map -->
+              <div class="rounded-2xl bg-obsidian border border-white/[0.08] p-4 relative overflow-hidden">
+                <svg viewBox="0 0 360 130" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pedersgata 87 Stavanger map schematic">
+                  <!-- Fjord water silhouette on top-right -->
+                  <path d="M250 0H360V65C325 60 290 42 250 0Z" fill="rgba(125, 160, 194, 0.09)"/>
+                  <text x="292" y="24" fill="#6B7788" font-family="JetBrains Mono, monospace" font-size="8">BYFJORDEN</text>
+                  <!-- Streets -->
+                  <path d="M20 95L340 42" stroke="#262F3D" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M20 95L340 42" stroke="#D4B06A" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="5 5"/>
+                  <path d="M110 15L155 120" stroke="#1C232E" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M245 20L215 122" stroke="#1C232E" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Street label -->
+                  <text x="58" y="76" transform="rotate(-9 58 76)" fill="#9AA5B4" font-family="JetBrains Mono, monospace" font-size="9">PEDERSGATA 87</text>
+                  <!-- Pulsing Pin -->
+                  <circle cx="182" cy="68" r="16" fill="#D4B06A" fill-opacity="0.18"/>
+                  <circle cx="182" cy="68" r="7" fill="#D4B06A" stroke="#0C0F13" stroke-width="2"/>
+                  <rect x="195" y="54" width="128" height="26" rx="6" fill="#12171E" stroke="#D4B06A" stroke-opacity="0.5"/>
+                  <text x="204" y="70" fill="#F3F5F8" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">Storhaug Bilplei AS</text>
+                </svg>
+              </div>
+
+              <!-- Practical Drop-Off Guidance at Pedersgata 87 -->
+              <div class="rounded-2xl bg-obsidian/85 border border-champagne/20 p-4 space-y-1.5">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-champagne" data-i18n="dropoff_kicker">
+                  Innlevering &amp; henting i Pedersgata
+                </div>
+                <p class="text-xs text-coolslate leading-relaxed" data-i18n="dropoff_desc">
+                  Kjør inn til Pedersgata 87 på Storhaug og ta kontakt ved ankomst eller ring +47 968 55 604. Standard inn- og utvendig vask er som regel klar på under 2 timer, mens grundig dypvask og hundehårfjerning kan ta opptil 2,5–3 timer.
+                </p>
+              </div>
+
+              <!-- Address & Hours Table -->
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-start justify-between gap-2 py-1.5 border-b border-white/[0.06]">
+                  <span class="text-coolslate" data-i18n="loc_addr_lbl">Adresse</span>
+                  <span class="font-medium text-frost text-right">Pedersgata 87, 4014 Stavanger</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
+                  <span class="text-coolslate" data-i18n="loc_phone_lbl">Telefon</span>
+                  <a href="tel:+4796855604" class="font-mono font-semibold text-champagne hover:underline">+47 968 55 604</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
+                  <span class="text-coolslate" data-i18n="loc_monfri_lbl">Mandag – Fredag</span>
+                  <span class="font-mono text-frost">09:00 – 18:00</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
+                  <span class="text-coolslate" data-i18n="loc_sat_lbl">Lørdag</span>
+                  <span class="font-mono text-frost">10:00 – 17:00</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5">
+                  <span class="text-coolslate" data-i18n="loc_sun_lbl">Søndag</span>
+                  <span class="font-mono text-coolslate" data-i18n="loc_closed">Stengt</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=Pedersgata+87,+4014+Stavanger,+Norway" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/[0.07] hover:bg-champagne hover:text-obsidian border border-white/[0.1] text-center font-display font-semibold text-xs sm:text-sm text-frost transition-all flex items-center justify-center gap-2">
+              <span data-i18n="loc_maps_btn">Åpne veibeskrivelse i Google Maps</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rating Breakdown & Interactive Category Review Filter -->
+        <div class="space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-center gap-5">
+              <div class="w-20 h-20 rounded-2xl bg-champagne/15 border border-champagne/40 flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono font-extrabold text-2xl text-champagne">4.9</span>
+                <span class="text-[11px] text-champagne">★★★★★</span>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-frost" data-i18n="rev_title">Hva kundene i Stavanger sier</h2>
+                <p class="text-xs sm:text-sm text-coolslate mt-1" data-i18n="rev_subtitle">Basert på 105 Google-anmeldelser · Filtrer etter tema nedenfor</p>
+              </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="flex flex-wrap gap-2" id="review-filter-bar">
+              <button type="button" onclick="filterReviews('all')" data-rev-filter="all" class="rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-champagne text-obsidian transition-all" data-i18n="rev_cat_all">
+                Alle (105)
+              </button>
+              <button type="button" onclick="filterReviews('interior')" data-rev-filter="interior" class="rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-carbon border border-white/[0.08] text-coolslate hover:text-frost transition-all" data-i18n="rev_cat_int">
+                Innvendig vask · 30
+              </button>
+              <button type="button" onclick="filterReviews('exterior')" data-rev-filter="exterior" class="rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-carbon border border-white/[0.08] text-coolslate hover:text-frost transition-all" data-i18n="rev_cat_ext">
+                Utvendig vask · 24
+              </button>
+              <button type="button" onclick="filterReviews('thorough')" data-rev-filter="thorough" class="rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-carbon border border-white/[0.08] text-coolslate hover:text-frost transition-all" data-i18n="rev_cat_tho">
+                Grundig vask · 3
+              </button>
+              <button type="button" onclick="filterReviews('pethair')" data-rev-filter="pethair" class="rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-carbon border border-white/[0.08] text-coolslate hover:text-frost transition-all" data-i18n="rev_cat_pet">
+                Hundehårfjerning · 2
+              </button>
+            </div>
+          </div>
+
+          <!-- Curated Reviews Grid -->
+          <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: BESTILL TIME (INTERACTIVE BOOKING FLOW)
+    ============================================================ -->
+    <section id="view-booking" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+
+        <div class="max-w-2xl mb-10 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="book_kicker">Rask &amp; uforpliktende timebestilling</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-frost" data-i18n="book_title">Bestill bilpleie hos oss</h1>
+          <p class="text-sm sm:text-base text-coolslate" data-i18n="book_subtitle">
+            Sett sammen ønsket pakke og tidspunkt på 30 sekunder, og send bestillingen direkte på SMS, WhatsApp eller telefon.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left 8 Cols: 4-Step Configurator -->
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="lg:col-span-8 space-y-7">
+
+            <!-- STEP 1: Vehicle Size -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-champagne text-obsidian font-mono font-bold text-xs flex items-center justify-center">1</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-frost" data-i18n="step1_title">Velg kjøretøy</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="booking-size-options">
+                <button type="button" onclick="setVehicleSize('sedan')" data-book-size="sedan" class="book-size-card p-4 rounded-2xl border border-champagne bg-champagne/10 text-left transition-all">
+                  <div class="font-display font-bold text-sm text-frost" data-i18n="size_sedan_short">Personbil / Sedan</div>
+                  <div class="font-mono text-xs text-champagne mt-1" data-i18n="size_sedan_delta">Standardpris (+0 kr)</div>
+                </button>
+                <button type="button" onclick="setVehicleSize('suv')" data-book-size="suv" class="book-size-card p-4 rounded-2xl border border-white/[0.08] bg-carbon text-left hover:border-white/25 transition-all">
+                  <div class="font-display font-bold text-sm text-frost" data-i18n="size_suv_short">SUV / Stasjonsvogn</div>
+                  <div class="font-mono text-xs text-coolslate mt-1">+150 kr</div>
+                </button>
+                <button type="button" onclick="setVehicleSize('van')" data-book-size="van" class="book-size-card p-4 rounded-2xl border border-white/[0.08] bg-carbon text-left hover:border-white/25 transition-all">
+                  <div class="font-display font-bold text-sm text-frost" data-i18n="size_van_short">Varebil / 7-seter</div>
+                  <div class="font-mono text-xs text-coolslate mt-1">+300 kr</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: Package & Add-ons -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-champagne text-obsidian font-mono font-bold text-xs flex items-center justify-center">2</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-frost" data-i18n="step2_title">Velg vaskepakke &amp; tillegg</h2>
+              </div>
+
+              <div id="booking-package-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated dynamically via JS -->
+              </div>
+
+              <div class="pt-3 border-t border-white/[0.07]">
+                <div class="text-xs font-mono uppercase tracking-wider text-coolslate mb-3" data-i18n="step2_addons_lbl">Valgfrie tillegg</div>
+                <div id="booking-addon-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Date & Time Slot -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-champagne text-obsidian font-mono font-bold text-xs flex items-center justify-center">3</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-frost" data-i18n="step3_title">Velg ønsket dato &amp; klokkeslett</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                <div class="sm:col-span-5">
+                  <label for="booking-date" class="block text-xs font-mono text-coolslate mb-2" data-i18n="step3_date_lbl">Dato (Man–Lør)</label>
+                  <input type="date" id="booking-date" required onchange="handleDateChange(this.value)" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/[0.12] focus:border-champagne focus:outline-none font-mono text-sm text-frost" />
+                  <p id="sunday-warning" class="hidden mt-2 text-xs text-amberwarm font-medium" data-i18n="sunday_notice">
+                    Vi har stengt på søndager — vi flyttet datoen til mandag.
+                  </p>
+                </div>
+
+                <div class="sm:col-span-7">
+                  <div class="text-xs font-mono text-coolslate mb-2" id="time-slots-header" data-i18n="step3_time_lbl">Ledige tidspunkt</div>
+                  <div id="booking-time-slots" class="grid grid-cols-3 gap-2.5">
+                    <!-- Time pills populated via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Contact Details -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-champagne text-obsidian font-mono font-bold text-xs flex items-center justify-center">4</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-frost" data-i18n="step4_title">Dine kontaktopplysninger</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cust-name" class="block text-xs font-mono text-coolslate mb-1.5" data-i18n="field_name">Fullt navn *</label>
+                  <input type="text" id="cust-name" required placeholder="Ola Nordmann" oninput="updateLiveSummary()" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/[0.12] focus:border-champagne focus:outline-none text-sm text-frost placeholder:text-coolslate/45" />
+                </div>
+                <div>
+                  <label for="cust-phone" class="block text-xs font-mono text-coolslate mb-1.5" data-i18n="field_phone">Mobilnummer *</label>
+                  <input type="tel" id="cust-phone" required placeholder="+47 900 00 000" oninput="updateLiveSummary()" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/[0.12] focus:border-champagne focus:outline-none font-mono text-sm text-frost placeholder:text-coolslate/45" />
+                </div>
+                <div>
+                  <label for="cust-car" class="block text-xs font-mono text-coolslate mb-1.5" data-i18n="field_car">Bilmodell / Reg.nr (valgfritt)</label>
+                  <input type="text" id="cust-car" placeholder="Tesla Model Y / EV 12345" oninput="updateLiveSummary()" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/[0.12] focus:border-champagne focus:outline-none text-sm text-frost placeholder:text-coolslate/45" />
+                </div>
+                <div>
+                  <label for="cust-notes" class="block text-xs font-mono text-coolslate mb-1.5" data-i18n="field_notes">Merknad (valgfritt)</label>
+                  <input type="text" id="cust-notes" placeholder="F.eks. ekstra hundehår i bagasjerom" oninput="updateLiveSummary()" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/[0.12] focus:border-champagne focus:outline-none text-sm text-frost placeholder:text-coolslate/45" />
+                </div>
+              </div>
+
+              <div class="pt-3">
+                <button type="submit" class="gold-btn w-full py-4 px-6 rounded-2xl font-display font-extrabold text-base flex items-center justify-center gap-2.5 shadow-gold">
+                  <span data-i18n="submit_booking_btn">Fullfør bestilling &amp; klargjør melding</span>
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Right 4 Cols: Sticky Live Summary & Instant Dispatch Card -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5 border-champagne/30">
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-champagne" data-i18n="sum_kicker">Oppsummering</span>
+                  <h3 class="font-display font-bold text-lg text-frost" data-i18n="sum_title">Din bilpleie-bestilling</h3>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-carbon border border-white/[0.08] text-coolslate" id="summary-ref-badge">#SB-4014</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-coolslate" data-i18n="sum_vehicle_lbl">Kjøretøy:</span>
+                  <span class="font-medium text-frost text-right" id="sum-vehicle">Personbil / Sedan</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-coolslate" data-i18n="sum_pkg_lbl">Pakke:</span>
+                  <span class="font-medium text-frost text-right" id="sum-package">Komplett Inn- &amp; Utvendig</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-coolslate" data-i18n="sum_addons_lbl">Tillegg:</span>
+                  <span class="font-medium text-frost text-right" id="sum-addons">Ingen</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-coolslate" data-i18n="sum_datetime_lbl">Tidspunkt:</span>
+                  <span class="font-mono text-xs text-frost text-right" id="sum-datetime">—</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-coolslate" data-i18n="sum_duration_lbl">Estimert tid:</span>
+                  <span class="font-mono text-xs text-champagne text-right" id="sum-duration">Under 2 timer</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex items-baseline justify-between">
+                <span class="text-sm text-coolslate" data-i18n="sum_total_lbl">Estimert totalpris</span>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-champagne" id="sum-total">Fra 999 kr</span>
+              </div>
+
+              <p class="text-[11px] text-coolslate leading-relaxed" data-i18n="sum_note">
+                Betaling skjer enkelt ved henting i Pedersgata 87 (Vipps / Kort). Ingen forskuddsbetaling.
+              </p>
+
+              <!-- Confirmed Action Panel (revealed on submit, also accessible anytime) -->
+              <div id="booking-confirmation-box" class="hidden pt-4 border-t border-champagne/30 space-y-3">
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-medium" data-i18n="confirm_ready_msg">
+                  Bestillingsmeldingen er klar! Velg hvordan du vil sende den til Storhaug Bilplei AS:
+                </div>
+
+                <a id="btn-send-sms" href="sms:+4796855604" class="gold-btn w-full py-3 px-4 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                  <span data-i18n="btn_sms">Send bestilling på SMS</span>
+                </a>
+
+                <a id="btn-send-whatsapp" href="https://wa.me/4796855604" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-display font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                  <span data-i18n="btn_whatsapp">Send via WhatsApp</span>
+                </a>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="tel:+4796855604" class="py-2.5 px-3 rounded-xl bg-carbon hover:bg-white/[0.07] border border-white/[0.1] text-center font-mono text-xs text-frost transition-all" data-i18n="btn_call_now">
+                    Ring nå
+                  </a>
+                  <button type="button" onclick="copyBookingSummary()" class="py-2.5 px-3 rounded-xl bg-carbon hover:bg-white/[0.07] border border-white/[0.1] text-center font-mono text-xs text-champagne transition-all" data-i18n="btn_copy">
+                    Kopier tekst
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PERSISTENT FOOTER (WHITE-LABEL) ==================== -->
+  <footer class="border-t border-white/[0.08] bg-carbon/90 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Col 1: Brand -->
+        <div class="space-y-3">
+          <div class="font-display font-extrabold text-lg text-frost">
+            STORHAUG <span class="text-champagne">BILPLEI</span> AS
+          </div>
+          <p class="text-xs sm:text-sm text-coolslate leading-relaxed" data-i18n="footer_desc">
+            Din lokale spesialist på innvendig og utvendig håndvask i Stavanger. Kvalitet, presisjon og rask levering i Pedersgata 87.
+          </p>
+          <div class="font-mono text-xs text-champagne">4.9 ★ Google (105 omtaler)</div>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-xs uppercase tracking-wider text-frost font-semibold" data-i18n="footer_nav_hdr">Sider</div>
+          <ul class="space-y-2 text-sm text-coolslate">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-champagne transition-colors" data-i18n="nav_home">Hjem</button></li>
+            <li><button type="button" onclick="navigateTo('services')" class="hover:text-champagne transition-colors" data-i18n="nav_services">Tjenester &amp; Priser</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-champagne transition-colors" data-i18n="nav_about">Om Oss &amp; Omtaler</button></li>
+            <li><button type="button" onclick="navigateTo('booking')" class="hover:text-champagne transition-colors" data-i18n="nav_booking">Bestill Time</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Opening Hours -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-xs uppercase tracking-wider text-frost font-semibold" data-i18n="footer_hours_hdr">Åpningstider</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-coolslate font-mono">
+            <li class="flex justify-between gap-4"><span data-i18n="loc_monfri_lbl">Man – Fre:</span><span class="text-frost">09:00 – 18:00</span></li>
+            <li class="flex justify-between gap-4"><span data-i18n="loc_sat_lbl">Lørdag:</span><span class="text-frost">10:00 – 17:00</span></li>
+            <li class="flex justify-between gap-4"><span data-i18n="loc_sun_lbl">Søndag:</span><span data-i18n="loc_closed">Stengt</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-xs uppercase tracking-wider text-frost font-semibold" data-i18n="footer_contact_hdr">Kontakt &amp; Adresse</div>
+          <p class="text-sm text-coolslate">Pedersgata 87, 4014 Stavanger</p>
+          <p><a href="tel:+4796855604" class="font-mono text-sm font-semibold text-champagne hover:underline">+47 968 55 604</a></p>
+          <a href="https://maps.google.com/?q=Pedersgata+87,+4014+Stavanger,+Norway" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-coolslate hover:text-frost underline" data-i18n="footer_map_link">
+            Vis i Google Maps →
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-coolslate">
+        <div>© <span id="footer-year">2026</span> Storhaug Bilplei AS · Pedersgata 87, 4014 Stavanger</div>
+        <div class="font-mono text-[11px]" data-i18n="footer_rights">Alle rettigheter reservert</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slatecard border border-champagne/50 shadow-gold text-xs sm:text-sm font-medium text-frost flex items-center gap-2.5">
+    <span class="text-champagne font-bold">✓</span>
+    <span id="toast-message">Kopiert til utklippstavlen</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & I18N ==================== -->
+  <script>
+    // ---------- STATE ----------
+    const state = {
+      lang: 'no',
+      view: 'home',
+      vehicleSize: 'sedan', // 'sedan' (+0), 'suv' (+150), 'van' (+300)
+      selectedPackage: 'complete', // 'exterior', 'interior', 'complete', 'deep'
+      selectedAddons: [], // array of addon IDs
+      selectedDate: '',
+      selectedTime: '10:30',
+      reviewFilter: 'all',
+      showcaseZone: 'wheels',
+      checkedInspection: [0, 1, 2, 3, 4],
+      bookingRef: '#SB-' + Math.floor(1000 + Math.random() * 9000),
+    };
+
+    const SIZE_SURCHARGE = {
+      sedan: 0,
+      suv: 150,
+      van: 300,
+    };
+
+    // ---------- PACKAGES, ADD-ONS, REVIEWS & TRANSLATIONS ----------
+    const PACKAGES = [
+      {
+        id: 'exterior',
+        basePrice: 549,
+        popular: false,
+        duration: { no: '45–60 min', en: '45–60 min' },
+        title: { no: 'Utvendig Håndvask', en: 'Exterior Hand Wash' },
+        desc: {
+          no: 'Skånsom og grundig utvendig vask for hånd som fjerner salt, asfaltstøv og trafikkfilm uten børsteriper.',
+          en: 'Gentle, thorough exterior hand wash removing road salt, grime, and traffic film without brush swirl marks.',
+        },
+        items: {
+          no: [
+            'Skånsom avfetting & pH-nøytral skumforvask',
+            'Håndvask med mikrofiberhanske',
+            'Grundig felgrens & dekksider',
+            'Vask av dørkarmer & tanklokk',
+            'Tørk med myke mikrofiberhåndklær & utvendig vinduspuss',
+          ],
+          en: [
+            'Gentle pre-wash & pH-neutral snow foam',
+            'Two-bucket microfiber mitt hand wash',
+            'Deep wheel & tire sidewall cleaning',
+            'Door jambs & fuel flap wiped clean',
+            'Plush microfiber towel dry & exterior glass clean',
+          ],
+        },
+      },
+      {
+        id: 'interior',
+        basePrice: 599,
+        popular: false,
+        duration: { no: '~60 min', en: '~60 min' },
+        title: { no: 'Innvendig Vask & Støvsuging', en: 'Interior Wash & Vacuum' },
+        desc: {
+          no: 'Komplett oppfriskning av kupeen. Perfekt for en ren, støvfri og velduftende kupé i hverdagen.',
+          en: 'Complete cabin refresh. Ideal for a crisp, dust-free, and fresh-smelling interior every day.',
+        },
+        items: {
+          no: [
+            'Grundig støvsuging av seter, gulvtepper & bagasjerom',
+            'Vask og rens av gummimatter / stoffmatter',
+            'Detaljrengjøring av dashbord, ratt & midtkonsoll',
+            'Vask av dørtrekk, koppholdere & luftdyser',
+            'Krystallklar puss av alle innvendige ruter & speil',
+          ],
+          en: [
+            'Thorough vacuuming of seats, carpets & trunk',
+            'Cleaning of rubber or fabric floor mats',
+            'Detailing of dashboard, steering wheel & center console',
+            'Door panels, cupholders & air vents wiped down',
+            'Streak-free cleaning of all interior windows & mirrors',
+          ],
+        },
+      },
+      {
+        id: 'complete',
+        basePrice: 999,
+        popular: true,
+        duration: { no: 'Under 2 timer', en: 'Under 2 hours' },
+        title: { no: 'Komplett Vask — Inn- & Utvendig', en: 'Complete Wash — Interior & Exterior' },
+        desc: {
+          no: 'Vår bestselger i Stavanger. Full utvendig håndvask og komplett innvendig rengjøring ferdig på under 2 timer.',
+          en: 'Our Stavanger bestseller. Full exterior hand wash plus complete interior cleaning ready in under 2 hours.',
+        },
+        items: {
+          no: [
+            'Full utvendig håndvask + syrefri felgrens',
+            'Grundig støvsuging av hele kupeen & bagasjerom',
+            'Rens av dashbord, konsoll, dørtrekk & dørkarmer',
+            'Innvendig og utvendig vinduspuss uten skjolder',
+            '5-punkts sluttkontroll før utlevering',
+          ],
+          en: [
+            'Full exterior hand wash + acid-free wheel cleaning',
+            'Complete vacuuming of cabin, seats & trunk',
+            'Cleaning of dashboard, console, door panels & jambs',
+            'Streak-free interior & exterior glass cleaning',
+            '5-point final quality check before handover',
+          ],
+        },
+      },
+      {
+        id: 'deep',
+        basePrice: 1490,
+        popular: false,
+        duration: { no: '2.5–3 timer', en: '2.5–3 hours' },
+        title: { no: 'Grundig Dypvask & Hundehårfjerning', en: 'Thorough Deep Clean & Pet Hair Removal' },
+        desc: {
+          no: 'Ekstra dyp behandling for biler med hundehår, flekker eller behov for total restaurering etter ferietur.',
+          en: 'Extra-deep treatment for cars with pet hair, stains, or needing full restoration after a long road trip.',
+        },
+        items: {
+          no: [
+            'Spesialfjerning av hundehår fra seter, tepper & bagasjerom',
+            'Dyp rens og flekkbehandling av tekstil / skinnseter',
+            'Detaljrens av alle sprekker, sømmer og ventilasjon',
+            'Inkluderer komplett utvendig håndvask & felgdetaljering',
+            'Luktnøytralisering for varig nybilfølelse',
+          ],
+          en: [
+            'Specialized pet hair extraction from seats, carpets & trunk',
+            'Deep cleaning & stain treatment of fabric / leather seats',
+            'Precision detailing of crevices, seams & vents',
+            'Includes full exterior hand wash & wheel detailing',
+            'Odor neutralization for a lasting fresh cabin',
+          ],
+        },
+      },
+    ];
+
+    const ADDONS = [
+      {
+        id: 'pethair',
+        price: 299,
+        title: { no: 'Fjerning av hundehår', en: 'Pet Hair Removal' },
+        desc: { no: 'Skånsom spesialbørsting av seter & tepper', en: 'Specialized extraction from seats & carpets' },
+      },
+      {
+        id: 'wheels',
+        price: 199,
+        title: { no: 'Ekstra felg- & bremsestøvrens', en: 'Deep Rim & Brake Dust Clean' },
+        desc: { no: 'Dyp avfetting av felgbaner & dekkfornyer', en: 'Deep barrel decontamination & tire dressing' },
+      },
+      {
+        id: 'textile',
+        price: 349,
+        title: { no: 'Tekstil- & seteimpregnering', en: 'Fabric & Seat Protection' },
+        desc: { no: 'Vann- og smussavvisende beskyttelse', en: 'Water- and stain-repellent interior shield' },
+      },
+      {
+        id: 'ozone',
+        price: 399,
+        title: { no: 'Ozon- & luktfjerning', en: 'Ozone & Odor Elimination' },
+        desc: { no: 'Fjerner røyk-, dyre- og fuktlukt i kupeen', en: 'Eliminates smoke, pet & damp cabin odors' },
+      },
+    ];
+
+    const INSPECTION_POINTS = [
+      { no: 'Felger & hjulbuer sjekket', en: 'Wheels & arches inspected' },
+      { no: 'Seter & sprekker støvsugd', en: 'Seats & crevices vacuumed' },
+      { no: 'Ruter & speil uten skjolder', en: 'Glass & mirrors streak-free' },
+      { no: 'Dørkarmer & terskler tørket', en: 'Door jambs & sills dried' },
+      { no: 'Sluttrunde rundt hele bilen', en: 'Final 360° walkaround check' },
+    ];
+
+    const REVIEWS = [
+      {
+        author: 'Hamish Payne',
+        badge: 'Local Guide · 47 omtaler',
+        category: 'interior',
+        tag: { no: 'Komplett · < 2 timer', en: 'Complete · < 2 hours' },
+        text: {
+          no: 'Fikk bilen vasket innvendig og utvendig — utrolig god verdi sammenlignet med andre i Stavanger. Bilen så bokstavelig talt ut som ny. 999 kr og tok under to timer. Veldig hyggelige lokale folk som jobber der.',
+          en: 'Just had my car washed inside and out, amazing value compared to others in Stavanger. The car literally looked like new. 999kr and took less than two hours. Really friendly local guys who work there.',
+        },
+      },
+      {
+        author: 'Balazs Badics',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'thorough',
+        tag: { no: 'Grundig inn- & utvendig', en: 'Thorough inside & out' },
+        text: {
+          no: 'Kom innom etter en lang bilferie gjennom Europa, og de klarte å ta bilen samme dag. Tok 2 timer, og bilen ble skinnende ren — støvsugd og vasket grundig både innvendig og utvendig.',
+          en: 'I brought our car after a along European car-vacation, they managed to get it washed the same day. It took them 2 hours. The car came out spotless and looks like new. They cleaned thoroughly inside and out, vacuum-cleaned and washed all the details.',
+        },
+      },
+      {
+        author: 'Ingrid Solberg',
+        badge: 'Lokal kunde · Storhaug',
+        category: 'interior',
+        tag: { no: 'Innvendig vask', en: 'Interior wash' },
+        text: {
+          no: 'Veldig fornøyd med innvendig rengjøring av familiebil. Alt fra matter og seter til ruter ble rent og pent, og det gikk raskt å få time.',
+          en: 'Very happy with the interior cleaning of our family car. Everything from mats and seats to glass came out clean and neat, and booking was fast.',
+        },
+      },
+      {
+        author: 'Henrik Lindqvist',
+        badge: 'Lokal Guide · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Utvendig vask & felg', en: 'Exterior & wheel wash' },
+        text: {
+          no: 'God utvendig håndvask etter mange mil med veisalt og regn i Rogaland. Felgene ble skikkelig rene og lakken fikk fin glans.',
+          en: 'Solid exterior hand wash after lots of road salt and rain in Rogaland. The wheels came out genuinely clean and the paint had great shine.',
+        },
+      },
+      {
+        author: 'Maren Haugland',
+        badge: 'Hundeeier · Stavanger',
+        category: 'pethair',
+        tag: { no: 'Hundehårfjerning', en: 'Dog hair removal' },
+        text: {
+          no: 'Vi har en hund som røyter mye i bagasjerommet. De fikk bort det aller meste av hundehår og gjorde bilen klar på kort tid til en ryddig pris.',
+          en: 'We have a dog that sheds heavily in the trunk. They got out almost all the pet hair and had the car ready in short order at a fair price.',
+        },
+      },
+      {
+        author: 'Thomas Vestergaard',
+        badge: 'Lokal kunde · Hillevåg',
+        category: 'thorough',
+        tag: { no: 'Grundig vask', en: 'Thorough wash' },
+        text: {
+          no: 'Grundig arbeid og hyggelig service på Storhaug. Praktisk beliggenhet i Pedersgata når man skal ordne ærend i nærheten.',
+          en: 'Thorough work and friendly service at Storhaug. Convenient location on Pedersgata when running errands nearby.',
+        },
+      },
+    ];
+
+    const ZONE_SPECS = {
+      wheels: {
+        badge: { no: 'Under 2t · Håndvask', en: 'Under 2h · Hand Wash' },
+        desc: {
+          no: 'Skånsom forvask, pH-nøytral håndvask, grundig felgrens for veisalt og bremsestøv samt tørk av dørkarmer uten børsteriper.',
+          en: 'Gentle pre-wash, pH-neutral hand wash, deep wheel cleaning for road salt and brake dust, plus door jamb drying with zero brush swirls.',
+        },
+        points: {
+          no: [
+            'Avfetting og skånsom håndvask med mikrofiber',
+            'Grundig felgrens rundt eiker og bremsestøv',
+            'Dørkarmer og ruter tørket rent før utlevering',
+          ],
+          en: [
+            'Pre-wash and gentle microfiber hand wash',
+            'Thorough wheel cleaning around spokes and brake dust',
+            'Door jambs and glass wiped clean before handover',
+          ],
+        },
+      },
+      interior: {
+        badge: { no: 'Under 2t · Kupepleie', en: 'Under 2h · Cabin Care' },
+        desc: {
+          no: 'Grundig støvsuging av seter, gulvtepper og bagasjerom, rens av flater i dashbord og konsoll samt skjoldfrie ruter innvendig.',
+          en: 'Thorough vacuuming of seats, floor carpets, and trunk, surface wipe-down on dash and console, and streak-free interior glass.',
+        },
+        points: {
+          no: [
+            'Støvsuging av seter, matter, sprekker og bagasjerom',
+            'Rens av dashbord, ratt, konsoll og dørtrekk',
+            'Skjoldfri puss av innvendige ruter og speil',
+          ],
+          en: [
+            'Vacuuming of seats, mats, crevices, and trunk',
+            'Wipe-down of dashboard, steering wheel, console, and doors',
+            'Streak-free polish on all interior windows and mirrors',
+          ],
+        },
+      },
+      pethair: {
+        badge: { no: '2,5–3t · Dyp Spesial', en: '2.5–3h · Deep Special' },
+        desc: {
+          no: 'Ekstra grundig tekstil- og setebehandling for hundehår, gjenstridige flekker eller lukt etter langtur — med realistisk ekstra tidsbruk.',
+          en: 'Extra-thorough fabric and seat treatment for pet hair, stubborn spots, or trip odors — with realistic extra turnaround time.',
+        },
+        points: {
+          no: [
+            'Spesialfjerning av hundehår fra seter og bagasjerom',
+            'Dypere tekstilrens på utsatte seter og tepper',
+            'Ekstra tid (2,5–3 timer) for grundig sluttresultat',
+          ],
+          en: [
+            'Targeted pet hair removal from seats and cargo area',
+            'Deeper fabric cleaning on high-wear seats and carpets',
+            'Extra time (2.5–3 hours) for a thorough final finish',
+          ],
+        },
+      },
+    };
+
+    const I18N = {
+      no: {
+        nav_home: 'Hjem',
+        nav_services: 'Tjenester & Priser',
+        nav_about: 'Om Oss & Omtaler',
+        nav_booking: 'Bestill Time',
+        hero_badge: 'Åpent Man–Lør · Pedersgata 87, Stavanger',
+        hero_title: 'Grundig og skånsom bilpleie på Storhaug — <span class="gold-gradient-text">som ny på under 2 timer</span>',
+        hero_subtitle: 'Pålitelig innvendig og utvendig håndvask i Stavanger. Vi legger vekt på rene felger, ryddig kupé, ærlige priser og rask levering i Pedersgata 87.',
+        hero_cta_book: 'Bestill time nå',
+        hero_cta_services: 'Se pakker og priser',
+        hero_micro_walkin: 'Drop-in & timebestilling · Stengt søndag',
+        showcase_kicker: 'Sone for sone · Detaljoversikt',
+        showcase_title: 'Slik pleier vi bilen din',
+        zone_wheels: 'Lakk, Felg & Utvendig',
+        zone_interior: 'Kupe & Tekstil',
+        zone_pethair: 'Hundehår & Lukt',
+        showcase_price_label: 'Komplett vask · Under 2 timer',
+        showcase_price_val: 'Fra 999 kr',
+        showcase_btn: 'Velg denne pakken →',
+        metric_1_sub: '105 Google-omtaler i Stavanger',
+        metric_2_val: '< 2 timer',
+        metric_2_sub: 'For standard inn- & utvendig vask',
+        metric_3_val: 'Fra 999 kr',
+        metric_3_sub: 'Komplett inn- og utvendig',
+        metric_4_val: '100% Håndvask',
+        metric_4_sub: 'Skånsom mot lakk, felger & interiør',
+        home_pkg_kicker: 'Våre mest valgte behandlinger',
+        home_pkg_title: 'Skreddersydde vaskepakker',
+        home_pkg_all: 'Se alle 4 pakker & tillegg →',
+        price_ext: 'Fra 549 kr',
+        pkg_ext_title: 'Utvendig Håndvask',
+        pkg_ext_short: 'Skånsom forvask, pH-nøytral håndvask, grundig felg- og dekkrens, dørkarmer og mikrofibertørk uten børsteriper.',
+        pkg_ext_b1: 'Skånsom håndvask & avfetting',
+        pkg_ext_b2: 'Grundig felg- & bremsestøvrens',
+        pkg_ext_b3: 'Tørk av dørkarmer & utvendig glass',
+        badge_bestseller: 'Bestselger · Mest for pengene',
+        time_under_2h: 'Under 2 timer',
+        price_comp: 'Fra 999 kr',
+        pkg_comp_title: 'Komplett Inn- & Utvendig',
+        pkg_comp_short: 'Vår mest populære totalpakke. Kombinerer full utvendig håndvask med komplett støvsuging, interiørrens og rene ruter.',
+        pkg_comp_b1: 'Full utvendig håndvask + felgrens',
+        pkg_comp_b2: 'Støvsuging av kupe, matter & bagasjerom',
+        pkg_comp_b3: 'Rens av dashbord, konsoll & alle ruter',
+        price_deep: 'Fra 1 490 kr',
+        pkg_deep_title: 'Dyp Rens & Hundehårfjerning',
+        pkg_deep_short: 'Tilpasset biler med hundehår, flekker eller langtur. Ekstra grundig tekstil- og setebehandling med realistisk ekstra tidsbruk.',
+        pkg_deep_b1: 'Spesialfjerning av hundehår fra tekstil',
+        pkg_deep_b2: 'Dyp rens av seter, gulvtepper & sprekker',
+        pkg_deep_b3: 'Inkluderer full utvendig håndvask',
+        btn_choose_pkg: 'Velg pakke →',
+        guar_kicker: 'Vårt løfte til deg i Stavanger',
+        guar_title: 'Ekstra blikk på felger, detaljer og sluttfinish',
+        guar_desc: 'Hos Storhaug Bilplei AS går vi nøye gjennom bilens utsatte flater før vi leverer nøklene tilbake. Vi legger ekstra innsats i felger, dørkarmer, seter og ruter — og tar gjerne imot konkrete ønsker før vi starter.',
+        guar_link: 'Les kundeomtaler & se innlevering i Pedersgata →',
+        quote_tag: 'Verifisert Google-omtale',
+        quote_featured: '«Fikk bilen vasket innvendig og utvendig — utrolig god verdi sammenlignet med andre i Stavanger. Bilen så bokstavelig talt ut som ny. 999 kr og tok under to timer. Veldig hyggelige lokale folk som jobber der.»',
+        srv_kicker: 'Tjenester & Prisberegner',
+        srv_title: 'Ærlige priser tilpasset din bil',
+        srv_subtitle: 'Velg kjøretøystørrelse nedenfor for å se oppdatert estimert pris på alle 4 vaskepakker og tilleggstjenester.',
+        size_sedan: 'Personbil / Sedan',
+        size_suv: 'SUV / Stasjonsvogn (+150 kr)',
+        size_van: 'Varebil / 7-seter (+300 kr)',
+        size_sedan_short: 'Personbil / Sedan',
+        size_sedan_delta: 'Standardpris (+0 kr)',
+        size_suv_short: 'SUV / Stasjonsvogn',
+        size_van_short: 'Varebil / 7-seter',
+        addon_kicker: 'Skreddersy behandlingen',
+        addon_title: 'Populære tilleggstjenester',
+        addon_hint: 'Klikk for å legge til i din bestilling',
+        insp_kicker: 'Kvalitetssikring før utlevering',
+        insp_title: 'Vår 5-punkts sluttkontroll',
+        insp_sub: 'Sjekklisten vi går gjennom før nøkkelen leveres ut:',
+        about_kicker: 'Lokal bilpleie i Stavanger',
+        about_title: 'Nærhet, presisjon og rask levering i Pedersgata 87',
+        about_p1: 'Storhaug Bilplei AS holder til på Storhaug i Stavanger — få minutter fra sentrum, Østre Bydel og Hinna. Vi tilbyr grundig håndvask og interiørpleie til fornuftige priser med kort ventetid.',
+        about_p2: 'Enten du trenger en rask oppfriskning før helgen, fjerning av veisalt eller grundig rengjøring etter langtur eller hund i bilen, får du personlig service og ryddig oppfølging.',
+        about_stat_1: 'Snitt på Google',
+        about_stat_2: 'Omtaler totalt',
+        about_stat_3: 'Åpent Man–Lør',
+        dropoff_kicker: 'Innlevering & henting i Pedersgata',
+        dropoff_desc: 'Kjør inn til Pedersgata 87 på Storhaug og ta kontakt ved ankomst eller ring +47 968 55 604. Standard inn- og utvendig vask er som regel klar på under 2 timer, mens grundig dypvask og hundehårfjerning kan ta opptil 2,5–3 timer.',
+        loc_title: 'Finn oss & Åpningstider',
+        loc_addr_lbl: 'Adresse',
+        loc_phone_lbl: 'Telefon',
+        loc_monfri_lbl: 'Mandag – Fredag',
+        loc_sat_lbl: 'Lørdag',
+        loc_sun_lbl: 'Søndag',
+        loc_closed: 'Stengt',
+        loc_maps_btn: 'Åpne veibeskrivelse i Google Maps',
+        rev_title: 'Hva kundene i Stavanger sier',
+        rev_subtitle: 'Basert på 105 Google-anmeldelser · Filtrer etter tema nedenfor',
+        rev_cat_all: 'Alle (105)',
+        rev_cat_int: 'Innvendig vask · 30',
+        rev_cat_ext: 'Utvendig vask · 24',
+        rev_cat_tho: 'Grundig vask · 3',
+        rev_cat_pet: 'Hundehårfjerning · 2',
+        book_kicker: 'Rask & uforpliktende timebestilling',
+        book_title: 'Bestill bilpleie hos oss',
+        book_subtitle: 'Sett sammen ønsket pakke og tidspunkt på 30 sekunder, og send bestillingen direkte på SMS, WhatsApp eller telefon.',
+        step1_title: 'Velg kjøretøy',
+        step2_title: 'Velg vaskepakke & tillegg',
+        step2_addons_lbl: 'Valgfrie tillegg',
+        step3_title: 'Velg ønsket dato & klokkeslett',
+        step3_date_lbl: 'Dato (Man–Lør)',
+        step3_time_lbl: 'Ledige tidspunkt',
+        sunday_notice: 'Vi har stengt på søndager — vi flyttet datoen til mandag.',
+        step4_title: 'Dine kontaktopplysninger',
+        field_name: 'Fullt navn *',
+        field_phone: 'Mobilnummer *',
+        field_car: 'Bilmodell / Reg.nr (valgfritt)',
+        field_notes: 'Merknad / ønske om ekstra fokus (valgfritt)',
+        submit_booking_btn: 'Fullfør bestilling & klargjør melding',
+        sum_kicker: 'Oppsummering',
+        sum_title: 'Din bilpleie-bestilling',
+        sum_vehicle_lbl: 'Kjøretøy:',
+        sum_pkg_lbl: 'Pakke:',
+        sum_addons_lbl: 'Tillegg:',
+        sum_datetime_lbl: 'Tidspunkt:',
+        sum_duration_lbl: 'Estimert tid:',
+        sum_total_lbl: 'Estimert totalpris',
+        sum_note: 'Betaling skjer enkelt ved henting i Pedersgata 87 (Vipps / Kort). Ingen forskuddsbetaling.',
+        confirm_ready_msg: 'Bestillingsmeldingen er klar! Velg hvordan du vil sende den til Storhaug Bilplei AS:',
+        btn_sms: 'Send bestilling på SMS',
+        btn_whatsapp: 'Send via WhatsApp',
+        btn_call_now: 'Ring nå',
+        btn_copy: 'Kopier tekst',
+        footer_desc: 'Din lokale bilpleie i Pedersgata 87, Stavanger. Innvendig og utvendig håndvask, grundig rengjøring og fjerning av hundehår.',
+        footer_nav_hdr: 'Sider',
+        footer_hours_hdr: 'Åpningstider',
+        footer_contact_hdr: 'Kontakt & Adresse',
+        footer_map_link: 'Vis i Google Maps →',
+        footer_rights: 'Alle rettigheter reservert',
+      },
+      en: {
+        nav_home: 'Home',
+        nav_services: 'Services & Pricing',
+        nav_about: 'About & Reviews',
+        nav_booking: 'Book Now',
+        hero_badge: 'Open Mon–Sat · Pedersgata 87, Stavanger',
+        hero_title: 'Thorough, careful car care at Storhaug — <span class="gold-gradient-text">like new in under 2 hours</span>',
+        hero_subtitle: 'Dependable interior and exterior hand washing in Stavanger. We focus on clean wheels, a tidy cabin, honest pricing, and quick turnaround at Pedersgata 87.',
+        hero_cta_book: 'Book appointment now',
+        hero_cta_services: 'View packages & pricing',
+        hero_micro_walkin: 'Walk-ins & scheduled bookings · Closed Sundays',
+        showcase_kicker: 'Zone by Zone · Detail Overview',
+        showcase_title: 'How We Care for Your Car',
+        zone_wheels: 'Paint, Rims & Exterior',
+        zone_interior: 'Cabin & Fabric',
+        zone_pethair: 'Pet Hair & Odor',
+        showcase_price_label: 'Complete wash · Under 2 hours',
+        showcase_price_val: 'From 999 kr',
+        showcase_btn: 'Select this package →',
+        metric_1_sub: '105 Google reviews in Stavanger',
+        metric_2_val: '< 2 hours',
+        metric_2_sub: 'For standard inside & out wash',
+        metric_3_val: 'From 999 kr',
+        metric_3_sub: 'Complete interior & exterior',
+        metric_4_val: '100% Hand Wash',
+        metric_4_sub: 'Gentle on paint, rims & interior',
+        home_pkg_kicker: 'Most requested treatments',
+        home_pkg_title: 'Tailored Wash Packages',
+        home_pkg_all: 'View all 4 packages & add-ons →',
+        price_ext: 'From 549 kr',
+        pkg_ext_title: 'Exterior Hand Wash',
+        pkg_ext_short: 'Gentle pre-wash, pH-neutral hand wash, thorough wheel & tire cleaning, door jambs, and swirl-free microfiber dry.',
+        pkg_ext_b1: 'Gentle hand wash & pre-wash',
+        pkg_ext_b2: 'Deep wheel & brake dust cleaning',
+        pkg_ext_b3: 'Door jambs dried & exterior glass',
+        badge_bestseller: 'Bestseller · Best Value',
+        time_under_2h: 'Under 2 hours',
+        price_comp: 'From 999 kr',
+        pkg_comp_title: 'Complete Inside & Out',
+        pkg_comp_short: 'Our #1 total care package. Combines full exterior hand wash with complete cabin vacuuming, interior wipe-down, and clear glass.',
+        pkg_comp_b1: 'Full exterior hand wash + wheel clean',
+        pkg_comp_b2: 'Vacuuming of cabin, mats & trunk',
+        pkg_comp_b3: 'Dashboard, console & all windows',
+        price_deep: 'From 1 490 kr',
+        pkg_deep_title: 'Deep Clean & Pet Hair Removal',
+        pkg_deep_short: 'Built for cars with pet hair, stains, or road trips. Extra-thorough fabric and seat treatment with realistic turnaround time.',
+        pkg_deep_b1: 'Specialized pet hair removal from fabric',
+        pkg_deep_b2: 'Deep clean of seats, carpets & crevices',
+        pkg_deep_b3: 'Includes full exterior hand wash',
+        btn_choose_pkg: 'Choose package →',
+        guar_kicker: 'Our Promise in Stavanger',
+        guar_title: 'Extra attention to wheels, details, and handover finish',
+        guar_desc: 'At Storhaug Bilplei AS, we check high-contact areas before handing back your keys. We put extra care into rims, door jambs, seats, and glass — and welcome specific focus notes before we start.',
+        guar_link: 'Read customer reviews & see Pedersgata drop-off →',
+        quote_tag: 'Verified Google Review',
+        quote_featured: '“Just had my car washed inside and out, amazing value compared to others in Stavanger. The car literally looked like new. 999 kr and took less than two hours. Really friendly local guys who work there.”',
+        srv_kicker: 'Services & Price Estimator',
+        srv_title: 'Transparent pricing tailored to your car',
+        srv_subtitle: 'Select your vehicle size below to see instant estimated pricing across all 4 wash packages and optional add-ons.',
+        size_sedan: 'Sedan / Compact',
+        size_suv: 'SUV / Wagon (+150 kr)',
+        size_van: 'Van / 7-Seater (+300 kr)',
+        size_sedan_short: 'Sedan / Compact',
+        size_sedan_delta: 'Standard rate (+0 kr)',
+        size_suv_short: 'SUV / Wagon',
+        size_van_short: 'Van / 7-Seater',
+        addon_kicker: 'Customize your detail',
+        addon_title: 'Popular Add-On Services',
+        addon_hint: 'Click to toggle in your booking',
+        insp_kicker: 'Pre-handover quality assurance',
+        insp_title: 'Our 5-Point Final Inspection',
+        insp_sub: 'Checklist we review before handing back the keys:',
+        about_kicker: 'Local Stavanger Car Care',
+        about_title: 'Proximity, care & fast turnaround at Pedersgata 87',
+        about_p1: 'Storhaug Bilplei AS is located at Storhaug in Stavanger — minutes from the city center, Østre Bydel, and Hinna. We provide thorough hand washing and interior care at fair prices with short wait times.',
+        about_p2: 'Whether you need a quick pre-weekend refresh, road-salt removal, or deep cleaning after a road trip or pet travel, you get personal service and clear communication.',
+        about_stat_1: 'Google Average',
+        about_stat_2: 'Total Reviews',
+        about_stat_3: 'Open Mon–Sat',
+        dropoff_kicker: 'Drop-off & pickup at Pedersgata',
+        dropoff_desc: 'Pull up to Pedersgata 87 in Storhaug and let us know on arrival or call +47 968 55 604. Standard inside-and-out washes usually finish in under 2 hours, while deep cleans and pet hair removal can take up to 2.5–3 hours.',
+        loc_title: 'Location & Opening Hours',
+        loc_addr_lbl: 'Address',
+        loc_phone_lbl: 'Phone',
+        loc_monfri_lbl: 'Monday – Friday',
+        loc_sat_lbl: 'Saturday',
+        loc_sun_lbl: 'Sunday',
+        loc_closed: 'Closed',
+        loc_maps_btn: 'Open directions in Google Maps',
+        rev_title: 'What Stavanger drivers say',
+        rev_subtitle: 'Based on 105 Google reviews · Filter by topic below',
+        rev_cat_all: 'All (105)',
+        rev_cat_int: 'Interior wash · 30',
+        rev_cat_ext: 'Exterior wash · 24',
+        rev_cat_tho: 'Thorough wash · 3',
+        rev_cat_pet: 'Dog hair removal · 2',
+        book_kicker: 'Fast & no-obligation booking',
+        book_title: 'Book your car care session',
+        book_subtitle: 'Configure your package and preferred time in 30 seconds, then send your booking directly via SMS, WhatsApp, or phone.',
+        step1_title: 'Choose your vehicle',
+        step2_title: 'Select wash package & add-ons',
+        step2_addons_lbl: 'Optional add-ons',
+        step3_title: 'Select preferred date & time',
+        step3_date_lbl: 'Date (Mon–Sat)',
+        step3_time_lbl: 'Available time slots',
+        sunday_notice: 'We are closed on Sundays — we moved your date to Monday.',
+        step4_title: 'Your contact details',
+        field_name: 'Full name *',
+        field_phone: 'Mobile number *',
+        field_car: 'Car model / Plate (optional)',
+        field_notes: 'Notes / specific focus request (optional)',
+        submit_booking_btn: 'Complete booking & prepare message',
+        sum_kicker: 'Summary',
+        sum_title: 'Your detailing booking',
+        sum_vehicle_lbl: 'Vehicle:',
+        sum_pkg_lbl: 'Package:',
+        sum_addons_lbl: 'Add-ons:',
+        sum_datetime_lbl: 'Date & Time:',
+        sum_duration_lbl: 'Est. duration:',
+        sum_total_lbl: 'Estimated total',
+        sum_note: 'Pay easily upon pickup at Pedersgata 87 (Vipps / Card). No prepayment required.',
+        confirm_ready_msg: 'Your booking message is ready! Choose how to send it to Storhaug Bilplei AS:',
+        btn_sms: 'Send booking via SMS',
+        btn_whatsapp: 'Send via WhatsApp',
+        btn_call_now: 'Call now',
+        btn_copy: 'Copy text',
+        footer_desc: 'Your local car care spot at Pedersgata 87, Stavanger. Interior and exterior hand wash, thorough cleaning, and pet hair removal.',
+        footer_nav_hdr: 'Pages',
+        footer_hours_hdr: 'Opening Hours',
+        footer_contact_hdr: 'Contact & Address',
+        footer_map_link: 'View on Google Maps →',
+        footer_rights: 'All rights reserved',
+      },
+    };
+
+    // ---------- FORMATTERS ----------
+    function formatNOK(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kr';
+    }
+
+    function fraPrefix() {
+      return state.lang === 'no' ? 'Fra ' : 'From ';
+    }
+
+    // ---------- NAVIGATION & VIEW SWITCHING ----------
+    function navigateTo(viewName) {
+      state.view = viewName;
+      const views = ['home', 'services', 'about', 'booking'];
+      views.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+            // Retrigger subtle fade-in animation
+            el.classList.remove('view-section');
+            void el.offsetWidth;
+            el.classList.add('view-section');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      // Update Desktop & Mobile Nav Active States
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === viewName;
+        btn.className = active
+          ? 'nav-pill px-4 py-2 rounded-xl text-sm font-semibold bg-champagne text-obsidian shadow-sm transition-all'
+          : 'nav-pill px-4 py-2 rounded-xl text-sm font-medium text-coolslate hover:text-frost hover:bg-white/[0.04] transition-all';
+      });
+
+      document.querySelectorAll('.nav-pill-mobile').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === viewName;
+        btn.className = active
+          ? 'nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-champagne/15 border border-champagne/40 text-champagne flex items-center justify-between'
+          : 'nav-pill-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-coolslate hover:text-frost hover:bg-white/[0.04] flex items-center justify-between';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewName === 'booking') {
+        updateLiveSummary();
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+
+      drawer.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+    }
+
+    // ---------- LANGUAGE TOGGLE ----------
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+
+      const btnNo = document.getElementById('lang-no');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'no') {
+        btnNo.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all bg-champagne text-obsidian';
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all text-coolslate hover:text-frost';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all bg-champagne text-obsidian';
+        btnNo.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition-all text-coolslate hover:text-frost';
+      }
+
+      // Translate all static [data-i18n] nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key] !== undefined) {
+          el.innerHTML = I18N[lang][key];
+        }
+      });
+
+      // Translate input placeholders
+      document.getElementById('cust-car').placeholder =
+        lang === 'no' ? 'Tesla Model Y / EV 12345' : 'Tesla Model Y / EV 12345';
+      document.getElementById('cust-notes').placeholder =
+        lang === 'no' ? 'F.eks. ekstra hundehår i bagasjerom' : 'E.g. extra pet hair in trunk';
+
+      // Re-render dynamic sections
+      selectShowcaseZone(state.showcaseZone);
+      renderServicesView();
+      renderInspectionChecklist();
+      renderReviews();
+      renderBookingOptions();
+      updateLiveSummary();
+    }
+
+    // ---------- HOME SHOWCASE INTERACTIVE ZONES ----------
+    function selectShowcaseZone(zone) {
+      const validZone = ZONE_SPECS[zone] ? zone : 'wheels';
+      state.showcaseZone = validZone;
+
+      ['wheels', 'interior', 'pethair'].forEach((z) => {
+        const btn = document.getElementById('zone-btn-' + z);
+        if (!btn) return;
+        const isActive = z === validZone;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'zone-btn px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold border border-champagne/60 bg-champagne/15 text-frost transition-all leading-tight'
+          : 'zone-btn px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-medium border border-white/[0.08] bg-carbon text-coolslate hover:text-frost transition-all leading-tight';
+      });
+
+      const spec = ZONE_SPECS[validZone];
+      const lang = state.lang;
+
+      const turnaroundEl = document.getElementById('zone-turnaround-pill');
+      if (turnaroundEl) {
+        turnaroundEl.textContent = spec.badge[lang];
+      }
+
+      const detailEl = document.getElementById('zone-detail-text');
+      if (detailEl) {
+        detailEl.textContent = spec.desc[lang];
+      }
+
+      const listEl = document.getElementById('zone-checklist');
+      if (listEl) {
+        listEl.innerHTML = spec.points[lang]
+          .map(
+            (pt) =>
+              `<li class="flex items-start gap-2"><span class="text-champagne font-mono text-xs mt-0.5">✓</span><span>${pt}</span></li>`
+          )
+          .join('');
+      }
+    }
+
+    // ---------- VEHICLE SIZE & PACKAGE SELECTION ----------
+    function setVehicleSize(size) {
+      state.vehicleSize = size;
+
+      // Update Services page pills
+      ['sedan', 'suv', 'van'].forEach((s) => {
+        const btn = document.getElementById('size-btn-' + s);
+        if (btn) {
+          btn.className =
+            s === size
+              ? 'size-selector-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold transition-all bg-champagne text-obsidian'
+              : 'size-selector-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all text-coolslate hover:text-frost';
+        }
+      });
+
+      // Update Booking page cards
+      document.querySelectorAll('.book-size-card').forEach((card) => {
+        const isSelected = card.getAttribute('data-book-size') === size;
+        card.className = isSelected
+          ? 'book-size-card p-4 rounded-2xl border border-champagne bg-champagne/10 text-left transition-all'
+          : 'book-size-card p-4 rounded-2xl border border-white/[0.08] bg-carbon text-left hover:border-white/25 transition-all';
+      });
+
+      renderServicesView();
+      renderBookingOptions();
+      updateLiveSummary();
+    }
+
+    function quickBookPackage(pkgId) {
+      state.selectedPackage = pkgId;
+      renderBookingOptions();
+      updateLiveSummary();
+      navigateTo('booking');
+    }
+
+    function toggleAddon(addonId, jumpToBooking = false) {
+      const idx = state.selectedAddons.indexOf(addonId);
+      if (idx > -1) {
+        state.selectedAddons.splice(idx, 1);
+      } else {
+        state.selectedAddons.push(addonId);
+      }
+      renderServicesView();
+      renderBookingOptions();
+      updateLiveSummary();
+      if (jumpToBooking) {
+        navigateTo('booking');
+      }
+    }
+
+    // ---------- RENDER SERVICES VIEW ----------
+    function renderServicesView() {
+      const grid = document.getElementById('services-cards-grid');
+      const addonsGrid = document.getElementById('services-addons-grid');
+      if (!grid || !addonsGrid) return;
+
+      const surcharge = SIZE_SURCHARGE[state.vehicleSize] || 0;
+      const lang = state.lang;
+
+      grid.innerHTML = PACKAGES.map((pkg) => {
+        const estPrice = pkg.basePrice + surcharge;
+        const popularBadge = pkg.popular
+          ? `<span class="px-3 py-1 rounded-full bg-champagne text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">${
+              lang === 'no' ? 'Mest valgt' : 'Most Popular'
+            }</span>`
+          : '';
+
+        return `
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between ${
+            pkg.popular ? 'border-champagne/50 shadow-gold' : ''
+          }">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white/[0.06] font-mono text-xs text-coolslate">${pkg.duration[lang]}</span>
+                  ${popularBadge}
+                </div>
+                <div class="font-mono font-extrabold text-2xl ${pkg.popular ? 'text-champagne' : 'text-frost'}">
+                  ${fraPrefix()}${formatNOK(estPrice)}
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-frost mb-2">${pkg.title[lang]}</h3>
+              <p class="text-sm text-coolslate leading-relaxed mb-5">${pkg.desc[lang]}</p>
+
+              <div class="bg-obsidian/70 rounded-2xl p-4 border border-white/[0.06] mb-6">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-champagne mb-2.5">
+                  ${lang === 'no' ? 'Dette er inkludert:' : 'Included in package:'}
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm text-frost/90">
+                  ${pkg.items[lang]
+                    .map(
+                      (item) =>
+                        `<li class="flex items-start gap-2.5"><span class="text-champagne mt-0.5">✓</span><span>${item}</span></li>`
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+
+            <button type="button" onclick="quickBookPackage('${pkg.id}')" class="${
+              pkg.popular
+                ? 'gold-btn font-bold'
+                : 'bg-white/[0.07] hover:bg-champagne hover:text-obsidian border border-white/[0.1] text-frost font-semibold'
+            } w-full py-3.5 px-5 rounded-xl font-display text-sm transition-all">
+              ${lang === 'no' ? 'Bestill denne pakken →' : 'Book this package →'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      addonsGrid.innerHTML = ADDONS.map((addon) => {
+        const active = state.selectedAddons.includes(addon.id);
+        return `
+          <button type="button" onclick="toggleAddon('${addon.id}')" class="p-4 rounded-2xl text-left border transition-all flex flex-col justify-between ${
+            active
+              ? 'border-champagne bg-champagne/15 shadow-gold'
+              : 'border-white/[0.08] bg-obsidian/75 hover:border-white/25'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono font-bold text-sm text-champagne">+${formatNOK(addon.price)}</span>
+                <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${
+                  active ? 'bg-champagne border-champagne text-obsidian font-bold' : 'border-white/20 text-transparent'
+                }">✓</span>
+              </div>
+              <div class="font-display font-bold text-sm text-frost">${addon.title[lang]}</div>
+              <p class="text-xs text-coolslate mt-1 leading-relaxed">${addon.desc[lang]}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderInspectionChecklist() {
+      const container = document.getElementById('inspection-checklist');
+      if (!container) return;
+      const lang = state.lang;
+
+      container.innerHTML = INSPECTION_POINTS.map((pt, idx) => {
+        const checked = state.checkedInspection.includes(idx);
+        return `
+          <button type="button" onclick="toggleInspectionPoint(${idx})" class="p-4 rounded-2xl border text-left transition-all flex items-start gap-3 ${
+            checked
+              ? 'border-champagne/45 bg-champagne/10 text-frost'
+              : 'border-white/[0.08] bg-obsidian/70 text-coolslate'
+          }">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold ${
+              checked ? 'bg-champagne text-obsidian' : 'border border-white/20 text-transparent'
+            }">✓</span>
+            <span class="text-xs sm:text-sm font-medium leading-snug">${pt[lang]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleInspectionPoint(idx) {
+      const pos = state.checkedInspection.indexOf(idx);
+      if (pos > -1) state.checkedInspection.splice(pos, 1);
+      else state.checkedInspection.push(idx);
+      renderInspectionChecklist();
+    }
+
+    // ---------- RENDER REVIEWS VIEW ----------
+    function filterReviews(cat) {
+      state.reviewFilter = cat;
+      document.querySelectorAll('.rev-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-rev-filter') === cat;
+        btn.className = active
+          ? 'rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-champagne text-obsidian transition-all'
+          : 'rev-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-carbon border border-white/[0.08] text-coolslate hover:text-frost transition-all';
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      if (!grid) return;
+      const lang = state.lang;
+
+      const filtered =
+        state.reviewFilter === 'all'
+          ? REVIEWS
+          : REVIEWS.filter((r) => r.category === state.reviewFilter);
+
+      grid.innerHTML = filtered
+        .map(
+          (rev) => `
+          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-champagne text-sm tracking-wider">★★★★★</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] font-mono text-[11px] text-coolslate">${rev.tag[lang]}</span>
+              </div>
+              <p class="text-sm text-frost/90 leading-relaxed">${rev.text[lang]}</p>
+            </div>
+            <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-sm text-frost">${rev.author}</div>
+                <div class="text-xs text-coolslate">${rev.badge}</div>
+              </div>
+              <span class="font-mono text-[11px] text-champagne">Google</span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // ---------- BOOKING FLOW LOGIC ----------
+    function initBookingDate() {
+      const dateInput = document.getElementById('booking-date');
+      if (!dateInput) return;
+
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      // Skip Sunday (0)
+      if (d.getDay() === 0) {
+        d.setDate(d.getDate() + 1);
+      }
+      const iso = d.toISOString().split('T')[0];
+      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.value = iso;
+      state.selectedDate = iso;
+      renderTimeSlots();
+    }
+
+    function handleDateChange(val) {
+      if (!val) return;
+      const parts = val.split('-').map(Number);
+      const chosen = new Date(parts[0], parts[1] - 1, parts[2]);
+      const warning = document.getElementById('sunday-warning');
+
+      if (chosen.getDay() === 0) {
+        // Sunday closed -> advance to Monday
+        chosen.setDate(chosen.getDate() + 1);
+        const mondayIso =
+          chosen.getFullYear() +
+          '-' +
+          String(chosen.getMonth() + 1).padStart(2, '0') +
+          '-' +
+          String(chosen.getDate()).padStart(2, '0');
+        document.getElementById('booking-date').value = mondayIso;
+        state.selectedDate = mondayIso;
+        warning.classList.remove('hidden');
+      } else {
+        state.selectedDate = val;
+        warning.classList.add('hidden');
+      }
+      renderTimeSlots();
+      updateLiveSummary();
+    }
+
+    function renderTimeSlots() {
+      const container = document.getElementById('booking-time-slots');
+      if (!container) return;
+
+      let isSaturday = false;
+      if (state.selectedDate) {
+        const [y, m, d] = state.selectedDate.split('-').map(Number);
+        isSaturday = new Date(y, m - 1, d).getDay() === 6;
+      }
+
+      // Saturday hours: 10:00 - 17:00; Mon-Fri: 09:00 - 18:00
+      const slots = isSaturday
+        ? ['10:00', '11:30', '13:00', '14:30', '15:30']
+        : ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30'];
+
+      if (!slots.includes(state.selectedTime)) {
+        state.selectedTime = slots[0];
+      }
+
+      container.innerHTML = slots
+        .map((slot) => {
+          const active = slot === state.selectedTime;
+          return `
+            <button type="button" onclick="selectTimeSlot('${slot}')" class="py-2.5 px-3 rounded-xl font-mono text-xs sm:text-sm font-semibold border transition-all ${
+              active
+                ? 'bg-champagne text-obsidian border-champagne'
+                : 'bg-carbon border-white/[0.09] text-frost hover:border-champagne/40'
+            }">
+              ${slot}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectTimeSlot(slot) {
+      state.selectedTime = slot;
+      renderTimeSlots();
+      updateLiveSummary();
+    }
+
+    function renderBookingOptions() {
+      const pkgContainer = document.getElementById('booking-package-options');
+      const addonContainer = document.getElementById('booking-addon-options');
+      if (!pkgContainer || !addonContainer) return;
+
+      const lang = state.lang;
+      const surcharge = SIZE_SURCHARGE[state.vehicleSize] || 0;
+
+      pkgContainer.innerHTML = PACKAGES.map((pkg) => {
+        const selected = pkg.id === state.selectedPackage;
+        const est = pkg.basePrice + surcharge;
+        return `
+          <button type="button" onclick="selectBookingPackage('${pkg.id}')" class="p-4 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+            selected
+              ? 'border-champagne bg-champagne/10 shadow-gold'
+              : 'border-white/[0.08] bg-carbon hover:border-white/25'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-xs text-coolslate">${pkg.duration[lang]}</span>
+              <span class="font-mono font-bold text-sm text-champagne">${fraPrefix()}${formatNOK(est)}</span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-frost">${pkg.title[lang]}</div>
+          </button>
+        `;
+      }).join('');
+
+      addonContainer.innerHTML = ADDONS.map((addon) => {
+        const checked = state.selectedAddons.includes(addon.id);
+        return `
+          <button type="button" onclick="toggleAddon('${addon.id}')" class="p-3.5 rounded-xl border text-left transition-all flex items-center justify-between gap-3 ${
+            checked
+              ? 'border-champagne/70 bg-champagne/10'
+              : 'border-white/[0.08] bg-carbon hover:border-white/20'
+          }">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[11px] font-bold ${
+                checked ? 'bg-champagne text-obsidian' : 'border border-white/25 text-transparent'
+              }">✓</span>
+              <span class="text-xs sm:text-sm font-medium text-frost">${addon.title[lang]}</span>
+            </div>
+            <span class="font-mono text-xs text-champagne shrink-0">+${formatNOK(addon.price)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBookingPackage(pkgId) {
+      state.selectedPackage = pkgId;
+      renderBookingOptions();
+      updateLiveSummary();
+    }
+
+    function buildBookingMessageText() {
+      const lang = state.lang;
+      const pkg = PACKAGES.find((p) => p.id === state.selectedPackage) || PACKAGES[2];
+      const surcharge = SIZE_SURCHARGE[state.vehicleSize] || 0;
+      const addonsList = ADDONS.filter((a) => state.selectedAddons.includes(a.id));
+      const addonsTotal = addonsList.reduce((acc, a) => acc + a.price, 0);
+      const total = pkg.basePrice + surcharge + addonsTotal;
+
+      const sizeLabels = {
+        sedan: lang === 'no' ? 'Personbil / Sedan' : 'Sedan / Compact',
+        suv: lang === 'no' ? 'SUV / Stasjonsvogn' : 'SUV / Wagon',
+        van: lang === 'no' ? 'Varebil / 7-seter' : 'Van / 7-Seater',
+      };
+
+      const name = (document.getElementById('cust-name')?.value || '').trim() || (lang === 'no' ? 'Kunde' : 'Customer');
+      const phone = (document.getElementById('cust-phone')?.value || '').trim();
+      const car = (document.getElementById('cust-car')?.value || '').trim();
+      const notes = (document.getElementById('cust-notes')?.value || '').trim();
+      const addonNames = addonsList.length
+        ? addonsList.map((a) => a.title[lang]).join(', ')
+        : lang === 'no'
+        ? 'Ingen'
+        : 'None';
+
+      if (lang === 'no') {
+        return (
+          `Hei Storhaug Bilplei AS! Jeg ønsker å bestille time (${state.bookingRef}):\n` +
+          `• Pakke: ${pkg.title.no}\n` +
+          `• Kjøretøy: ${sizeLabels[state.vehicleSize]}${car ? ' (' + car + ')' : ''}\n` +
+          `• Tillegg: ${addonNames}\n` +
+          `• Ønsket tid: ${state.selectedDate} kl. ${state.selectedTime}\n` +
+          `• Estimert pris: Fra ${formatNOK(total)}\n` +
+          `• Navn: ${name}${phone ? ' (' + phone + ')' : ''}` +
+          (notes ? `\n• Merknad: ${notes}` : '')
+        );
+      } else {
+        return (
+          `Hi Storhaug Bilplei AS! I would like to book an appointment (${state.bookingRef}):\n` +
+          `• Package: ${pkg.title.en}\n` +
+          `• Vehicle: ${sizeLabels[state.vehicleSize]}${car ? ' (' + car + ')' : ''}\n` +
+          `• Add-ons: ${addonNames}\n` +
+          `• Preferred time: ${state.selectedDate} at ${state.selectedTime}\n` +
+          `• Estimated price: From ${formatNOK(total)}\n` +
+          `• Name: ${name}${phone ? ' (' + phone + ')' : ''}` +
+          (notes ? `\n• Notes: ${notes}` : '')
+        );
+      }
+    }
+
+    function updateLiveSummary() {
+      const lang = state.lang;
+      const pkg = PACKAGES.find((p) => p.id === state.selectedPackage) || PACKAGES[2];
+      const surcharge = SIZE_SURCHARGE[state.vehicleSize] || 0;
+      const addonsList = ADDONS.filter((a) => state.selectedAddons.includes(a.id));
+      const addonsTotal = addonsList.reduce((acc, a) => acc + a.price, 0);
+      const total = pkg.basePrice + surcharge + addonsTotal;
+
+      const sizeLabels = {
+        sedan: lang === 'no' ? 'Personbil / Sedan' : 'Sedan / Compact',
+        suv: lang === 'no' ? 'SUV / Stasjonsvogn (+150 kr)' : 'SUV / Wagon (+150 kr)',
+        van: lang === 'no' ? 'Varebil / 7-seter (+300 kr)' : 'Van / 7-Seater (+300 kr)',
+      };
+
+      document.getElementById('summary-ref-badge').textContent = state.bookingRef;
+      document.getElementById('sum-vehicle').textContent = sizeLabels[state.vehicleSize];
+      document.getElementById('sum-package').textContent = pkg.title[lang];
+      document.getElementById('sum-addons').textContent = addonsList.length
+        ? addonsList.map((a) => a.title[lang]).join(', ')
+        : lang === 'no'
+        ? 'Ingen'
+        : 'None';
+      document.getElementById('sum-datetime').textContent = `${state.selectedDate} · ${state.selectedTime}`;
+      document.getElementById('sum-duration').textContent = pkg.duration[lang];
+      document.getElementById('sum-total').textContent = `${fraPrefix()}${formatNOK(total)}`;
+
+      // Update SMS & WhatsApp deep links dynamically
+      const msg = encodeURIComponent(buildBookingMessageText());
+      const smsBtn = document.getElementById('btn-send-sms');
+      const waBtn = document.getElementById('btn-send-whatsapp');
+      if (smsBtn) smsBtn.href = `sms:+4796855604?body=${msg}`;
+      if (waBtn) waBtn.href = `https://wa.me/4796855604?text=${msg}`;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      updateLiveSummary();
+      const confirmBox = document.getElementById('booking-confirmation-box');
+      confirmBox.classList.remove('hidden');
+      confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast(
+        state.lang === 'no'
+          ? 'Bestilling klargjort! Velg SMS eller WhatsApp.'
+          : 'Booking prepared! Choose SMS or WhatsApp.'
+      );
+    }
+
+    function copyBookingSummary() {
+      const text = buildBookingMessageText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(
+          state.lang === 'no'
+            ? 'Bestillingstekst kopiert til utklippstavlen!'
+            : 'Booking summary copied to clipboard!'
+        );
+      } catch (err) {
+        showToast(state.lang === 'no' ? 'Kunne ikke kopiere automatisk' : 'Could not copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    // ---------- INITIALIZE ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      initBookingDate();
+      setLanguage('no');
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
