@@ -527,6 +527,31 @@
             </div>
           </div>
         </div>
+
+        <!-- Customer Testimonials Strip on Home -->
+        <div class="mt-10 glass-card rounded-3xl p-7 sm:p-9 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-champagne" data-i18n="testi_kicker">Kundehistorier · Pedersgata 87</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-frost mt-0.5" data-i18n="testi_title">Flere tilbakemeldinger fra lokale bilførere</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cycleHomeTestimonial(-1)" class="px-3.5 py-2 rounded-xl bg-carbon hover:bg-white/[0.08] border border-white/[0.1] font-mono text-xs text-frost transition-all" aria-label="Previous testimonial">
+                ←
+              </button>
+              <button type="button" onclick="cycleHomeTestimonial(1)" class="px-3.5 py-2 rounded-xl bg-carbon hover:bg-white/[0.08] border border-white/[0.1] font-mono text-xs text-frost transition-all" aria-label="Next testimonial">
+                →
+              </button>
+              <button type="button" onclick="navigateTo('about')" class="px-4 py-2 rounded-xl bg-champagne/15 hover:bg-champagne hover:text-obsidian border border-champagne/35 font-display font-semibold text-xs text-champagne transition-all" data-i18n="testi_all_btn">
+                Alle omtaler →
+              </button>
+            </div>
+          </div>
+
+          <div id="home-testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
       </div>
     </section>
 
@@ -684,6 +709,10 @@
                 <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
                   <span class="text-coolslate" data-i18n="loc_phone_lbl">Telefon</span>
                   <a href="tel:+4796855604" class="font-mono font-semibold text-champagne hover:underline">+47 968 55 604</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
+                  <span class="text-coolslate" data-i18n="loc_email_lbl">E-post</span>
+                  <a href="mailto:Storhaug2024@gmail.com" class="font-mono text-xs sm:text-sm font-semibold text-champagne hover:underline break-all">Storhaug2024@gmail.com</a>
                 </div>
                 <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06]">
                   <span class="text-coolslate" data-i18n="loc_monfri_lbl">Mandag – Fredag</span>
@@ -932,6 +961,10 @@
                   <span data-i18n="btn_whatsapp">Send via WhatsApp</span>
                 </a>
 
+                <a id="btn-send-email" href="mailto:Storhaug2024@gmail.com" class="w-full py-3 px-4 rounded-xl bg-carbon hover:bg-white/[0.07] border border-white/[0.12] text-frost font-display font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                  <span data-i18n="btn_email">Send på e-post</span>
+                </a>
+
                 <div class="grid grid-cols-2 gap-2">
                   <a href="tel:+4796855604" class="py-2.5 px-3 rounded-xl bg-carbon hover:bg-white/[0.07] border border-white/[0.1] text-center font-mono text-xs text-frost transition-all" data-i18n="btn_call_now">
                     Ring nå
@@ -992,6 +1025,7 @@
           <div class="font-mono text-xs uppercase tracking-wider text-frost font-semibold" data-i18n="footer_contact_hdr">Kontakt &amp; Adresse</div>
           <p class="text-sm text-coolslate">Pedersgata 87, 4014 Stavanger</p>
           <p><a href="tel:+4796855604" class="font-mono text-sm font-semibold text-champagne hover:underline">+47 968 55 604</a></p>
+          <p><a href="mailto:Storhaug2024@gmail.com" class="font-mono text-xs text-coolslate hover:text-champagne transition-colors break-all">Storhaug2024@gmail.com</a></p>
           <a href="https://maps.google.com/?q=Pedersgata+87,+4014+Stavanger,+Norway" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-coolslate hover:text-frost underline" data-i18n="footer_map_link">
             Vis i Google Maps →
           </a>
@@ -1024,6 +1058,7 @@
       selectedTime: '10:30',
       reviewFilter: 'all',
       showcaseZone: 'wheels',
+      homeTestimonialStart: 0,
       checkedInspection: [0, 1, 2, 3, 4],
       bookingRef: '#SB-' + Math.floor(1000 + Math.random() * 9000),
     };
@@ -1196,50 +1231,150 @@
         author: 'Balazs Badics',
         badge: 'Verifisert kunde · Stavanger',
         category: 'thorough',
-        tag: { no: 'Grundig inn- & utvendig', en: 'Thorough inside & out' },
+        tag: { no: 'Samme dag · 2 timer', en: 'Same day · 2 hours' },
         text: {
           no: 'Kom innom etter en lang bilferie gjennom Europa, og de klarte å ta bilen samme dag. Tok 2 timer, og bilen ble skinnende ren — støvsugd og vasket grundig både innvendig og utvendig.',
           en: 'I brought our car after a along European car-vacation, they managed to get it washed the same day. It took them 2 hours. The car came out spotless and looks like new. They cleaned thoroughly inside and out, vacuum-cleaned and washed all the details.',
         },
       },
       {
-        author: 'Ingrid Solberg',
-        badge: 'Lokal kunde · Storhaug',
-        category: 'interior',
-        tag: { no: 'Innvendig vask', en: 'Interior wash' },
-        text: {
-          no: 'Veldig fornøyd med innvendig rengjøring av familiebil. Alt fra matter og seter til ruter ble rent og pent, og det gikk raskt å få time.',
-          en: 'Very happy with the interior cleaning of our family car. Everything from mats and seats to glass came out clean and neat, and booking was fast.',
-        },
-      },
-      {
-        author: 'Henrik Lindqvist',
-        badge: 'Lokal Guide · Stavanger',
-        category: 'exterior',
-        tag: { no: 'Utvendig vask & felg', en: 'Exterior & wheel wash' },
-        text: {
-          no: 'God utvendig håndvask etter mange mil med veisalt og regn i Rogaland. Felgene ble skikkelig rene og lakken fikk fin glans.',
-          en: 'Solid exterior hand wash after lots of road salt and rain in Rogaland. The wheels came out genuinely clean and the paint had great shine.',
-        },
-      },
-      {
-        author: 'Maren Haugland',
-        badge: 'Hundeeier · Stavanger',
-        category: 'pethair',
-        tag: { no: 'Hundehårfjerning', en: 'Dog hair removal' },
-        text: {
-          no: 'Vi har en hund som røyter mye i bagasjerommet. De fikk bort det aller meste av hundehår og gjorde bilen klar på kort tid til en ryddig pris.',
-          en: 'We have a dog that sheds heavily in the trunk. They got out almost all the pet hair and had the car ready in short order at a fair price.',
-        },
-      },
-      {
-        author: 'Thomas Vestergaard',
-        badge: 'Lokal kunde · Hillevåg',
+        author: 'Cansu Akarsu',
+        badge: 'Verifisert kunde · Stavanger',
         category: 'thorough',
-        tag: { no: 'Grundig vask', en: 'Thorough wash' },
+        tag: { no: 'Drop-in samme dag', en: 'Same-day walk-in' },
         text: {
-          no: 'Grundig arbeid og hyggelig service på Storhaug. Praktisk beliggenhet i Pedersgata når man skal ordne ærend i nærheten.',
-          en: 'Thorough work and friendly service at Storhaug. Convenient location on Pedersgata when running errands nearby.',
+          no: 'Kom innom uten forvarsel, og de fikk vasket bilen samme dag. Bilen ble helt plettfri — grundig rengjort innvendig og utvendig! Svært hyggelig team, fantastisk jobb og veldig fleksible på hentetid.',
+          en: 'I brought our car in without any prior notice, and they managed to get it washed the same day. The car came out spotless—cleaned thoroughly inside and out! The team was incredibly kind, did a fantastic job, and were very flexible with the pick-up time.',
+        },
+      },
+      {
+        author: 'Megan E.L',
+        badge: 'Local Guide · 43 omtaler',
+        category: 'thorough',
+        tag: { no: 'Detaljert inn- & utvendig', en: 'Detailed inside & out' },
+        text: {
+          no: 'Siste-liten forespørsel om grundig inn- og utvendig vask, og de tok imot med varme og gjorde en fantastisk jobb. Kommer garantert tilbake som kunde!',
+          en: 'Last minute request for a detailed clean inside & out & they warmly accommodated & did a fantastic job. Will definitely be a return customer!',
+        },
+      },
+      {
+        author: 'Camilla Gilje',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Før leasing-retur', en: 'Before lease return' },
+        text: {
+          no: 'Fantastisk service og veldig hyggelige folk. Bilen så splitter ny ut etterpå til en god pris. Småriper i lakken og mindre merker var borte, så jeg sparte penger før jeg leverte bilen tilbake til leasing.',
+          en: 'Fantastic service, very nice people. The car looked brand new afterwards and at a good price. Minor scratches in the paint, as well as other minor damage were gone, so I saved money by bringing the car in here before returning it to the leaser.',
+        },
+      },
+      {
+        author: 'Harald Olsen',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Coating, glass & kupe', en: 'Coating, glass & cabin' },
+        text: {
+          no: 'Hadde bilen inne for keramisk coating/glass og er veldig fornøyd med jobben. Seriøse og hyggelige folk som til og med støvsugde og tørket støv i kupe og bagasjerom uten at jeg ba om det.',
+          en: 'Hi, I had my car in for ceramic coating/glass and I am very happy with the job, nice people who seemed very serious, they even vacuumed/dusted the interior/luggage compartment without me asking for it.',
+        },
+      },
+      {
+        author: 'Geir Nilsen',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Inn-, utvendig & polering', en: 'Inside, out & polish' },
+        text: {
+          no: 'Hadde min 5 år gamle bil inne til innvendig og utvendig vask samt polering. Strålende fornøyd med arbeidet, servicen og prisen. Bruker dem neste gang også.',
+          en: 'Had my 5 year old car in for an interior and exterior wash, as well as polishing. Brilliantly happy with the work done, service and price. Will use them next time too.',
+        },
+      },
+      {
+        author: 'Tim',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'interior',
+        tag: { no: 'Setevask på drop-in', en: 'Drop-in seat clean' },
+        text: {
+          no: 'Super service da jeg kom innom på drop-in for å få renset forsetene før jeg skulle sitte i dress i bilen noen dager senere. Virkelig et sted som leverer.',
+          en: 'Super service when I came to drop in to get the front seats cleaned before sitting in a suit in the car a few days later!',
+        },
+      },
+      {
+        author: 'Marie Stave',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'interior',
+        tag: { no: 'Innvendig & utvendig', en: 'Interior & exterior' },
+        text: {
+          no: 'Hadde bilen inne til innvendig og utvendig vask hos Storhaug Bilpleie for første gang. Utrolig fornøyd! Bilen skinner, lukter godt og de ansatte ga flott service. Anbefales!',
+          en: 'I brought my car in for an interior and exterior wash at Storhaug Bilpleie for the first time. Incredibly satisfied! The car is sparkling clean, smells great and the employees provided such great service. Recommended!',
+        },
+      },
+      {
+        author: 'Lena E. Jerstad',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'interior',
+        tag: { no: 'Rask time samme dag', en: 'Same-day spot' },
+        text: {
+          no: 'Super service! Kjørte rett innom og de hadde tid samme dag — plettfri vask både utvendig og innvendig til en god pris. Anbefales 100 %!',
+          en: 'Super service! Drove straight in and they had time on the day, both outside and inside spotless wash at a good price. 100% recommended!',
+        },
+      },
+      {
+        author: 'a s',
+        badge: 'Local Guide · 107 omtaler',
+        category: 'thorough',
+        tag: { no: '10 år gammel bil som ny', en: '10-year-old car like new' },
+        text: {
+          no: 'Min ti år gamle bil ble så god som ny. Nøyaktig arbeid og god service.',
+          en: 'My ten year old car was as good as new. Precise work and good service.',
+        },
+      },
+      {
+        author: 'Bente Dyrøy Alsvoll',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Detaljer & tanklokk', en: 'Details & fuel cap' },
+        text: {
+          no: 'Bilen har aldri vært så ren før — både innvendig og utvendig. De vasket til og med innsiden av tanklokket! Anbefales på det sterkeste.',
+          en: 'The car has never been so clean before—both inside and out, they even washed the inside of the gas cap! Highly recommended.',
+        },
+      },
+      {
+        author: 'Arne Johan Espeland',
+        badge: 'Local Guide · 95 omtaler',
+        category: 'exterior',
+        tag: { no: 'Entusiast & klassiske biler', en: 'Enthusiast & vintage cars' },
+        text: {
+          no: 'Jeg har mange veteranbiler jeg steller og vedlikeholder selv, så jeg vet hva som kreves for å ta vare på interiør og lakk — godt håndverk og øye for detaljer.',
+          en: 'I have many vintage cars that I detail and maintain, so I know what is required to care for the interior and paint.',
+        },
+      },
+      {
+        author: 'Veslemøy Holt',
+        badge: 'Local Guide · 12 omtaler',
+        category: 'exterior',
+        tag: { no: 'Nybilfølelse', en: 'New-car feeling' },
+        text: {
+          no: 'Vil du ha nybilfølelsen uten å kjøpe ny bil? Det fikk jeg etter at Storhaug Bilpleie shinet opp bilen. Både dyktige og veldig hyggelige.',
+          en: 'Do you want the new car feeling without buying a new car? I got that after Storhaug Bilpleie had my car shined up. They are both good and very nice.',
+        },
+      },
+      {
+        author: 'Henrik Bjelland',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'thorough',
+        tag: { no: 'Time samme dag', en: 'Same-day appointment' },
+        text: {
+          no: 'Helt topp service! Fikk time samme dag, raskt og effektivt arbeid og god kommunikasjon hele veien. Veldig fornøyd med resultatet og hyggelige folk.',
+          en: 'Absolutely wonderful service! Got an appointment on the same day, fast and efficient work, good communication all the way. Very happy with the result.',
+        },
+      },
+      {
+        author: 'Linda Edland',
+        badge: 'Verifisert kunde · Stavanger',
+        category: 'exterior',
+        tag: { no: 'Nøyaktig arbeid & råd', en: 'Careful work & tips' },
+        text: {
+          no: 'Veldig nøye arbeid og godt resultat, hyggelige folk med gode og nyttige tips til vedlikehold av dekk og bil.',
+          en: 'Very careful and good results, good people with good useful tips for maintaining tires and car.',
         },
       },
     ];
@@ -1361,6 +1496,9 @@
         guar_link: 'Les kundeomtaler & se innlevering i Pedersgata →',
         quote_tag: 'Verifisert Google-omtale',
         quote_featured: '«Fikk bilen vasket innvendig og utvendig — utrolig god verdi sammenlignet med andre i Stavanger. Bilen så bokstavelig talt ut som ny. 999 kr og tok under to timer. Veldig hyggelige lokale folk som jobber der.»',
+        testi_kicker: 'Kundehistorier · Pedersgata 87',
+        testi_title: 'Flere tilbakemeldinger fra lokale bilførere',
+        testi_all_btn: 'Alle omtaler →',
         srv_kicker: 'Tjenester & Prisberegner',
         srv_title: 'Ærlige priser tilpasset din bil',
         srv_subtitle: 'Velg kjøretøystørrelse nedenfor for å se oppdatert estimert pris på alle 4 vaskepakker og tilleggstjenester.',
@@ -1389,6 +1527,7 @@
         loc_title: 'Finn oss & Åpningstider',
         loc_addr_lbl: 'Adresse',
         loc_phone_lbl: 'Telefon',
+        loc_email_lbl: 'E-post',
         loc_monfri_lbl: 'Mandag – Fredag',
         loc_sat_lbl: 'Lørdag',
         loc_sun_lbl: 'Søndag',
@@ -1429,6 +1568,7 @@
         confirm_ready_msg: 'Bestillingsmeldingen er klar! Velg hvordan du vil sende den til Storhaug Bilplei AS:',
         btn_sms: 'Send bestilling på SMS',
         btn_whatsapp: 'Send via WhatsApp',
+        btn_email: 'Send på e-post',
         btn_call_now: 'Ring nå',
         btn_copy: 'Kopier tekst',
         footer_desc: 'Din lokale bilpleie i Pedersgata 87, Stavanger. Innvendig og utvendig håndvask, grundig rengjøring og fjerning av hundehår.',
@@ -1494,6 +1634,9 @@
         guar_link: 'Read customer reviews & see Pedersgata drop-off →',
         quote_tag: 'Verified Google Review',
         quote_featured: '“Just had my car washed inside and out, amazing value compared to others in Stavanger. The car literally looked like new. 999 kr and took less than two hours. Really friendly local guys who work there.”',
+        testi_kicker: 'Customer Stories · Pedersgata 87',
+        testi_title: 'More feedback from local drivers',
+        testi_all_btn: 'All reviews →',
         srv_kicker: 'Services & Price Estimator',
         srv_title: 'Transparent pricing tailored to your car',
         srv_subtitle: 'Select your vehicle size below to see instant estimated pricing across all 4 wash packages and optional add-ons.',
@@ -1522,6 +1665,7 @@
         loc_title: 'Location & Opening Hours',
         loc_addr_lbl: 'Address',
         loc_phone_lbl: 'Phone',
+        loc_email_lbl: 'Email',
         loc_monfri_lbl: 'Monday – Friday',
         loc_sat_lbl: 'Saturday',
         loc_sun_lbl: 'Sunday',
@@ -1562,20 +1706,25 @@
         confirm_ready_msg: 'Your booking message is ready! Choose how to send it to Storhaug Bilplei AS:',
         btn_sms: 'Send booking via SMS',
         btn_whatsapp: 'Send via WhatsApp',
+        btn_email: 'Send via Email',
         btn_call_now: 'Call now',
         btn_copy: 'Copy text',
-        footer_desc: 'Your local car care spot at Pedersgata 87, Stavanger. Interior and exterior hand wash, thorough cleaning, and pet hair removal.',
+        footer_desc: 'Your local car care at Pedersgata 87, Stavanger. Interior and exterior hand washing, thorough cleaning, and pet hair removal.',
         footer_nav_hdr: 'Pages',
         footer_hours_hdr: 'Opening Hours',
-        footer_contact_hdr: 'Contact & Address',
-        footer_map_link: 'View on Google Maps →',
+        footer_contact_hdr: 'Contact & Location',
+        footer_map_link: 'View in Google Maps →',
         footer_rights: 'All rights reserved',
       },
     };
 
-    // ---------- FORMATTERS ----------
+    // ---------- HELPERS ----------
     function formatNOK(amount) {
-      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kr';
+      const num = Number(amount) || 0;
+      const formatted = Math.round(num)
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `${formatted} kr`;
     }
 
     function fraPrefix() {
@@ -1664,11 +1813,49 @@
 
       // Re-render dynamic sections
       selectShowcaseZone(state.showcaseZone);
+      renderHomeTestimonials();
       renderServicesView();
       renderInspectionChecklist();
       renderReviews();
       renderBookingOptions();
       updateLiveSummary();
+    }
+
+    // ---------- HOME TESTIMONIALS STRIP ----------
+    function renderHomeTestimonials() {
+      const grid = document.getElementById('home-testimonials-grid');
+      if (!grid) return;
+      const lang = state.lang;
+      const total = REVIEWS.length;
+      const count = Math.min(3, total);
+      const cards = [];
+
+      for (let i = 0; i < count; i++) {
+        const rev = REVIEWS[(state.homeTestimonialStart + i) % total];
+        cards.push(`
+          <div class="rounded-2xl bg-obsidian/80 border border-white/[0.07] p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-champagne text-xs tracking-wider">★★★★★</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/[0.05] font-mono text-[10px] text-coolslate">${rev.tag[lang]}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-frost/90 leading-relaxed line-clamp-4">${rev.text[lang]}</p>
+            </div>
+            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+              <span class="font-display font-bold text-frost">${rev.author}</span>
+              <span class="font-mono text-[11px] text-coolslate">Stavanger</span>
+            </div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = cards.join('');
+    }
+
+    function cycleHomeTestimonial(delta) {
+      const total = REVIEWS.length;
+      state.homeTestimonialStart = (state.homeTestimonialStart + delta + total) % total;
+      renderHomeTestimonials();
     }
 
     // ---------- HOME SHOWCASE INTERACTIVE ZONES ----------
@@ -2131,12 +2318,19 @@
       document.getElementById('sum-duration').textContent = pkg.duration[lang];
       document.getElementById('sum-total').textContent = `${fraPrefix()}${formatNOK(total)}`;
 
-      // Update SMS & WhatsApp deep links dynamically
+      // Update SMS, WhatsApp & Email deep links dynamically
+      const subject = encodeURIComponent(
+        lang === 'no'
+          ? `Timebestilling ${state.bookingRef} – Storhaug Bilplei AS`
+          : `Booking Request ${state.bookingRef} – Storhaug Bilplei AS`
+      );
       const msg = encodeURIComponent(buildBookingMessageText());
       const smsBtn = document.getElementById('btn-send-sms');
       const waBtn = document.getElementById('btn-send-whatsapp');
+      const emailBtn = document.getElementById('btn-send-email');
       if (smsBtn) smsBtn.href = `sms:+4796855604?body=${msg}`;
       if (waBtn) waBtn.href = `https://wa.me/4796855604?text=${msg}`;
+      if (emailBtn) emailBtn.href = `mailto:Storhaug2024@gmail.com?subject=${subject}&body=${msg}`;
     }
 
     function handleBookingSubmit(e) {
@@ -2189,6 +2383,7 @@
       document.getElementById('footer-year').textContent = new Date().getFullYear();
       initBookingDate();
       setLanguage('no');
+      renderHomeTestimonials();
       navigateTo('home');
     });
   </script>
